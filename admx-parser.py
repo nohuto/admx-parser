@@ -150,13 +150,16 @@ class AdmxParser:
         self._language_dirs = [p for p in self.definitions_path.iterdir() if p.is_dir()]
         self._string_cache: Dict[tuple[str, str], Dict[str, str]] = {}
         self._supported_text_cache: Dict[str, str] = {}
-        self._supported_index_built = False
+        self._namespace_files: Dict[str, str] = {}
+        self._file_prefixes: Dict[str, Dict[str, str]] = {}
+        self._category_files: Dict[str, List[str]] = {}
+        self._definition_index_built = False
         self.class_filter = {c.lower() for c in (class_filter or [])}
         self.category_filter = category_filter.lower() if category_filter else None
         self.policy_filter = policy_filter.lower() if policy_filter else None
 
     def parse(self) -> List[Dict[str, object]]:
-        self._ensure_supported_index()
+        self._ensure_definition_index()
         records: List[Dict[str, object]] = []
         for admx_path in sorted(self.definitions_path.glob("*.admx")):
             base_name = admx_path.stem
@@ -169,12 +172,13 @@ class AdmxParser:
         return records
 
     def parse_categories(self) -> Dict[str, object]:
+        self._ensure_definition_index()
         categories: Dict[str, Dict[str, object]] = {}
+        ignored: Dict[str, Dict[str, object]] = {}
+        referenced: List[str] = []
         for admx_path in sorted(self.definitions_path.glob("*.admx")):
             base_name = admx_path.stem
-            if base_name.lower() in self.ignore_set:
-                LOG.debug(f"Skipping ignored ADMX categories: {admx_path.name}")
-                continue
+            is_ignored = base_name.lower() in self.ignore_set
             try:
                 tree = _load_xml_tree(admx_path)
             except et.ParseError as exc:
@@ -188,30 +192,53 @@ class AdmxParser:
             namespace = self._extract_namespace(root)
             q = lambda tag: f"{{{namespace}}}{tag}" if namespace else tag
             categories_node = root.find(q("categories"))
-            if categories_node is None:
-                continue
-
-            for category in categories_node.findall(q("category")):
+            for category in categories_node.findall(q("category")) if categories_node is not None else []:
                 name = self._strip_prefix(category.get("name", "")).strip()
                 if not name:
                     continue
                 display_name = self._clean_text(self._resolve_string(category.get("displayName", ""), base_name)) or name
                 explain_text = self._clean_multiline_text(self._resolve_string(category.get("explainText", ""), base_name))
-                parent_ref = ""
+                parent_key = ""
                 parent_node = category.find(q("parentCategory"))
                 if parent_node is not None:
-                    parent_ref = self._strip_prefix(parent_node.get("ref", "")).strip()
-                categories[name] = {
+                    parent_key = self._resolve_category_key(parent_node.get("ref", ""), base_name)
+                (ignored if is_ignored else categories)[f"{base_name}:{name}"] = {
                     "name": name,
                     "displayName": display_name,
-                    "parent": parent_ref,
+                    "parent": parent_key,
                     "file": admx_path.name,
                     "explainText": explain_text,
                 }
+            if is_ignored:
+                continue
 
+            policies_node = root.find(q("policies"))
+            for policy in policies_node.findall(q("policy")) if policies_node is not None else []:
+                parent_node = policy.find(q("parentCategory"))
+                if parent_node is None:
+                    continue
+                key = self._resolve_category_key(parent_node.get("ref", ""), base_name)
+                name = key.split(":", 1)[1]
+                referenced.append(key)
+                if name and not self._is_defined_category(key):
+                    categories[key] = {
+                        "name": name,
+                        "displayName": name,
+                        "parent": "",
+                        "file": admx_path.name,
+                        "explainText": "",
+                        "missing": True,
+                    }
+
+        referenced.extend(str(category["parent"]) for category in categories.values())
+        while referenced:
+            key = referenced.pop()
+            if key in ignored:
+                categories[key] = ignored.pop(key)
+                referenced.append(str(categories[key]["parent"]))
         self._attach_category_paths(categories)
         return {
-            "source": str(self.definitions_path),
+            "source": self.definitions_path.name,
             "categoryCount": len(categories),
             "categories": categories,
         }
@@ -219,29 +246,28 @@ class AdmxParser:
     def _attach_category_paths(self, categories: Dict[str, Dict[str, object]]) -> None:
         resolved: Dict[str, List[Dict[str, str]]] = {}
 
-        def resolve_path(name: str, stack: Tuple[str, ...] = ()) -> List[Dict[str, str]]:
-            if name in resolved:
-                return resolved[name]
-            category = categories.get(name)
-            if category is None:
-                return [{"name": name, "displayName": name}]
+        def resolve_path(key: str, stack: Tuple[str, ...] = ()) -> List[Dict[str, str]]:
+            if key in resolved:
+                return resolved[key]
+            category = categories[key]
             current = {
-                "name": str(category.get("name") or name),
-                "displayName": str(category.get("displayName") or name),
+                "key": key,
+                "name": str(category["name"]),
+                "displayName": str(category["displayName"]),
             }
             parent = str(category.get("parent") or "")
-            if parent and parent != name and parent in categories and parent not in stack:
-                path = [*resolve_path(parent, (*stack, name)), current]
+            if parent and parent != key and parent in categories and parent not in stack:
+                path = [*resolve_path(parent, (*stack, key)), current]
             else:
                 path = [current]
-            resolved[name] = path
+            resolved[key] = path
             return path
 
-        for name, category in categories.items():
-            category["path"] = resolve_path(name)
+        for key, category in categories.items():
+            category["path"] = resolve_path(key)
 
-    def _ensure_supported_index(self) -> None:
-        if self._supported_index_built:
+    def _ensure_definition_index(self) -> None:
+        if self._definition_index_built:
             return
         for admx_path in sorted(self.definitions_path.glob("*.admx")):
             if not admx_path.is_file():
@@ -258,7 +284,40 @@ class AdmxParser:
             namespace = self._extract_namespace(root)
             q = lambda tag: f"{{{namespace}}}{tag}" if namespace else tag
             self._collect_supported_definitions(root, q, admx_path.stem)
-        self._supported_index_built = True
+            self._collect_category_definitions(root, q, admx_path.stem)
+        self._definition_index_built = True
+
+    def _collect_category_definitions(self, root: Any, q, admx_base_name: str) -> None:
+        prefixes: Dict[str, str] = {}
+        namespaces_node = root.find(q("policyNamespaces"))
+        if namespaces_node is not None:
+            for node in namespaces_node:
+                prefix, namespace = node.get("prefix", ""), node.get("namespace", "")
+                if self._local_name(node.tag) == "target":
+                    prefixes[""] = namespace
+                    self._namespace_files.setdefault(namespace, admx_base_name)
+                prefixes.setdefault(prefix, namespace)
+        self._file_prefixes[admx_base_name.lower()] = prefixes
+        categories_node = root.find(q("categories"))
+        for category in categories_node.findall(q("category")) if categories_node is not None else []:
+            name = self._strip_prefix(category.get("name", "")).strip()
+            if name:
+                self._category_files.setdefault(name, []).append(admx_base_name)
+
+    def _is_defined_category(self, key: str) -> bool:
+        base_name, name = key.split(":", 1)
+        return base_name in self._category_files.get(name, [])
+
+    def _resolve_category_key(self, ref: str, admx_base_name: str) -> str:
+        prefix, _, name = ref.strip().rpartition(":")
+        namespace = self._file_prefixes.get(admx_base_name.lower(), {}).get(prefix)
+        base_name = self._namespace_files.get(namespace or "")
+        if base_name:
+            return f"{base_name}:{name}"
+        defined = self._category_files.get(name, [])
+        if admx_base_name in defined or len(defined) != 1:
+            return f"{admx_base_name}:{name}"
+        return f"{defined[0]}:{name}"
 
     def _parse_admx(self, admx_path: Path) -> Iterable[Dict[str, object]]:
         try:
@@ -298,9 +357,11 @@ class AdmxParser:
                 continue
 
             category_name = ""
+            category_key = ""
             parent_category = policy.find(q("parentCategory"))
             if parent_category is not None:
                 category_name = self._strip_prefix(parent_category.get("ref", ""))
+                category_key = self._resolve_category_key(parent_category.get("ref", ""), admx_path.stem)
 
             if self.category_filter and self.category_filter not in category_name.lower():
                 continue
@@ -310,50 +371,24 @@ class AdmxParser:
                 if self.policy_filter not in combined:
                     continue
 
-            raw_key_path = policy.get("key", "") or ""
-            key_parent_path, derived_tail = self._split_key_tail(raw_key_path)
-            explicit_value_name = policy.get("valueName")
-
+            value_field = policy.get("valueName")
             elements = self._parse_elements(policy, q, admx_path.stem, policy_class)
-            needs_parent_value = self._elements_require_parent_value(elements)
-
-            key_name_field: Optional[str] = None
-            value_field: Optional[str] = explicit_value_name or ""
-            key_path_for_entries = raw_key_path
-
-            if explicit_value_name:
-                if not needs_parent_value and elements:
-                    key_name_field = explicit_value_name
-                    value_field = ""
-                else:
-                    value_field = explicit_value_name
-            elif derived_tail:
-                if needs_parent_value:
-                    value_field = derived_tail
-                    key_path_for_entries = key_parent_path
-                else:
-                    key_name_field = derived_tail
-            else:
-                value_field = ""
-
-            if key_name_field is not None and not self._key_and_element_share_name(key_name_field, elements):
-                key_path_for_entries = self._ensure_key_suffix(key_path_for_entries, key_name_field)
-
-            key_path_entries = self._build_key_paths(policy_class, key_path_for_entries)
             records = {
                 "File": admx_path.name,
                 "CategoryName": category_name,
+                "CategoryKey": category_key,
                 "PolicyName": policy_name,
                 "Class": policy_class,
                 "NameSpace": target_namespace,
                 "Supported": supported or "Not specified",
                 "DisplayName": display_name,
                 "ExplainText": explain_text,
-                "KeyPath": key_path_entries,
+                "KeyPath": self._build_key_paths(policy_class, policy.get("key", "")),
             }
             if policy.get("clientExtension"):
                 records["ClientExtension"] = policy.get("clientExtension")
-            if value_field:
+            # "" is the key's default value
+            if value_field is not None:
                 records["ValueName"] = value_field
             records["Elements"] = elements
             yield records
@@ -393,9 +428,9 @@ class AdmxParser:
         if elements_node is not None:
             for element in elements_node:
                 tag = self._local_name(element.tag)
-                if tag == "decimal":
+                if tag in ("decimal", "longDecimal"):
                     record = {
-                        "Type": "Decimal",
+                        "Type": "LongDecimal" if tag == "longDecimal" else "Decimal",
                         "ValueName": element.get("valueName"),
                         "MinValue": element.get("minValue") or "0",
                         "MaxValue": element.get("maxValue") or element.get("maxvalue"),
@@ -403,35 +438,29 @@ class AdmxParser:
                     self._add_element_metadata(record, element, policy_class)
                     result.append(record)
                 elif tag == "boolean":
-                    true_node = element.find(q("trueValue"))
-                    false_node = element.find(q("falseValue"))
                     record = {
                         "Type": "Boolean",
                         "ValueName": element.get("valueName"),
                     }
-                    true_value = self._extract_simple_value(true_node, q)
-                    false_value = self._extract_simple_value(false_node, q)
-                    if true_node is not None and true_node.find(q("delete")) is not None:
-                        record["TrueAction"] = "Delete"
-                    else:
-                        record["TrueValue"] = true_value if true_value is not None else "1"
-                    if false_node is not None and false_node.find(q("delete")) is not None:
-                        record["FalseAction"] = "Delete"
-                    else:
-                        record["FalseValue"] = false_value if false_value is not None else "0"
+                    # without trueValue/falseValue the ADMX default is decimal 1 and 0
+                    for label, default in (("True", "1"), ("False", "0")):
+                        value = self._extract_typed_value(element.find(q(f"{label.lower()}Value")), q)
+                        if not value:
+                            value = {"ValueType": "Decimal", "Data": default}
+                        record[f"{label}Type"] = value["ValueType"]
+                        if "Data" in value:
+                            record[f"{label}Value"] = value["Data"]
+                        value_list = self._parse_value_list(element.find(q(f"{label.lower()}List")), q, policy_class)
+                        if value_list:
+                            record[f"{label}List"] = value_list
                     self._add_element_metadata(record, element, policy_class)
                     result.append(record)
                 elif tag == "enum":
                     items = []
                     for item in element.findall(q("item")):
                         display_name = self._clean_text(self._resolve_string(item.get("displayName", ""), admx_base_name))
-                        item_record = {"DisplayName": display_name}
-                        value = self._extract_enum_value(item, q)
-                        value_node = item.find(q("value"))
-                        if value_node is not None and value_node.find(q("delete")) is not None:
-                            item_record["Action"] = "Delete"
-                        else:
-                            item_record["Data"] = value
+                        item_record: Dict[str, object] = {"DisplayName": display_name}
+                        item_record.update(self._extract_typed_value(item.find(q("value")), q))
                         value_list = self._parse_value_list(item.find(q("valueList")), q, policy_class)
                         if value_list:
                             item_record["ValueList"] = value_list
@@ -468,54 +497,37 @@ class AdmxParser:
         for tag_name, label in (
             ("enabledValue", "EnabledValue"),
             ("disabledValue", "DisabledValue"),
-            ("trueValue", "TrueValue"),
-            ("falseValue", "FalseValue"),
         ):
-            node = policy.find(q(tag_name))
-            if node is None:
-                continue
-            value = self._extract_simple_value(node, q)
-            if value is not None:
-                result.append({"Type": label, "Data": value})
+            value = self._extract_typed_value(policy.find(q(tag_name)), q)
+            if value:
+                result.append({"Type": label, **value})
 
         for tag_name, label in (
             ("enabledList", "EnabledList"),
             ("disabledList", "DisabledList"),
         ):
-            list_node = policy.find(q(tag_name))
-            if list_node is None:
-                continue
-            for item in list_node.findall(q("item")):
-                record = {
-                    "Type": label,
-                }
-                record.update(self._parse_value_list_item(item, q, policy_class))
-                result.append(record)
+            for item in self._parse_value_list(policy.find(q(tag_name)), q, policy_class):
+                result.append({"Type": label, **item})
 
         return result
 
     def _parse_value_list(self, list_node: Optional[Any], q, policy_class: str) -> List[Dict[str, object]]:
         if list_node is None:
             return []
+        default_key = list_node.get("defaultKey")
         return [
-            self._parse_value_list_item(item, q, policy_class)
+            self._parse_value_list_item(item, q, policy_class, default_key)
             for item in list_node.findall(q("item"))
         ]
 
-    def _parse_value_list_item(self, item: Any, q, policy_class: str) -> Dict[str, object]:
+    def _parse_value_list_item(self, item: Any, q, policy_class: str, default_key: Optional[str]) -> Dict[str, object]:
         record: Dict[str, object] = {
             "ValueName": item.get("valueName"),
         }
-        key = item.get("key")
+        key = item.get("key") or default_key
         if key:
             record["KeyPath"] = self._build_key_paths(policy_class, key)
-        value_node = item.find(q("value"))
-        if value_node is not None and value_node.find(q("delete")) is not None:
-            record["Action"] = "Delete"
-        else:
-            value = self._extract_simple_value(value_node, q)
-            if value is not None:
-                record["Data"] = value
+        record.update(self._extract_typed_value(item.find(q("value")), q))
         return record
 
     def _add_element_metadata(
@@ -530,9 +542,13 @@ class AdmxParser:
             "maxStrings": "MaxStrings",
             "expandable": "Expandable",
             "storeAsText": "StoreAsText",
+            "additive": "Additive",
+            "explicitValue": "ExplicitValue",
+            "valuePrefix": "ValuePrefix",
+            "soft": "Soft",
             "clientExtension": "ClientExtension",
         }
-        bool_fields = {"required", "expandable", "storeAsText"}
+        bool_fields = {"required", "expandable", "storeAsText", "additive", "explicitValue", "soft"}
         for source, target in attr_map.items():
             if source not in element.attrib:
                 continue
@@ -545,32 +561,18 @@ class AdmxParser:
         if key:
             record["KeyPath"] = self._build_key_paths(policy_class, key)
 
-    def _extract_enum_value(self, item: Any, q) -> Optional[str]:
-        value_node = item.find(q("value"))
-        if value_node is None:
-            return None
-        decimal_node = value_node.find(q("decimal"))
-        if decimal_node is not None:
-            return decimal_node.get("value")
-        string_node = value_node.find(q("string"))
-        if string_node is not None:
-            return (string_node.text or "").strip()
-        if "value" in value_node.attrib:
-            return value_node.get("value")
-        return None
-
-    def _extract_simple_value(self, node: Optional[Any], q) -> Optional[str]:
+    def _extract_typed_value(self, node: Optional[Any], q) -> Dict[str, str]:
         if node is None:
-            return None
-        decimal_node = node.find(q("decimal"))
-        if decimal_node is not None:
-            return decimal_node.get("value")
-        string_node = node.find(q("string"))
-        if string_node is not None:
-            return (string_node.text or "").strip()
-        if "value" in node.attrib:
-            return node.get("value")
-        return None
+            return {}
+        for child in node:
+            tag = self._local_name(child.tag)
+            if tag in ("decimal", "longDecimal"):
+                return {"ValueType": "LongDecimal" if tag == "longDecimal" else "Decimal", "Data": child.get("value", "")}
+            if tag == "string":
+                return {"ValueType": "String", "Data": child.text or ""}
+            if tag == "delete":
+                return {"ValueType": "Delete"}
+        return {}
 
     def _resolve_string(self, raw_value: str, admx_base_name: str) -> str:
         if not raw_value:
@@ -732,7 +734,7 @@ class AdmxParser:
     def _build_key_paths(self, policy_class: str, key_path: str) -> List[str]:
         if not key_path:
             return []
-        normalized = key_path.lstrip("\\")
+        normalized = key_path.strip("\\")
         hive_map = {
             "machine": ["HKLM"],
             "user": ["HKCU"],
@@ -742,48 +744,6 @@ class AdmxParser:
         if not hives:
             hives = ["HKLM"]
         return [f"{hive}\\{normalized}" for hive in hives]
-
-    def _split_key_tail(self, key_path: str) -> Tuple[str, Optional[str]]:
-        normalized = key_path.rstrip("\\")
-        if not normalized or "\\" not in normalized:
-            return normalized, None
-        parent, tail = normalized.rsplit("\\", 1)
-        return parent, tail
-
-    def _elements_require_parent_value(self, elements: List[Dict[str, object]]) -> bool:
-        if not elements:
-            return True
-        parent_types = {"EnabledValue", "DisabledValue", "TrueValue", "FalseValue"}
-        for element in elements:
-            element_type = element.get("Type")
-            if element_type in parent_types:
-                return True
-            value_name = element.get("ValueName")
-            if not value_name and element_type not in parent_types:
-                return True
-        return False
-
-    def _ensure_key_suffix(self, key_path: str, suffix: str) -> str:
-        suffix = (suffix or "").strip("\\")
-        normalized = key_path.rstrip("\\")
-        if not normalized:
-            return suffix
-        if not suffix:
-            return normalized
-        parts = normalized.split("\\")
-        if parts[-1].lower() == suffix.lower():
-            return normalized
-        return f"{normalized}\\{suffix}"
-
-    def _key_and_element_share_name(self, key_name: str, elements: List[Dict[str, object]]) -> bool:
-        if not key_name or not elements:
-            return False
-        key_lower = key_name.lower()
-        for element in elements:
-            value_name = element.get("ValueName")
-            if isinstance(value_name, str) and value_name.lower() == key_lower:
-                return True
-        return False
 
 def print_summary(policies: List[Dict[str, object]]) -> None:
     if not policies:
