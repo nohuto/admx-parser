@@ -3103,7 +3103,7 @@
           { "DisplayName": "11 PM", "ValueType": "Decimal", "Data": "23" }
         ], "Required": true
       },
-      { "Type": "Boolean", "ValueName": "UseSystemMaximum", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "UseSystemMaximum", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Decimal", "ValueName": "MaxTransferRateOffSchedule", "MinValue": "0", "MaxValue": "4294967200" }
     ]
   },
@@ -3122,7 +3122,7 @@
     ],
     "ValueName": "EnableBandwidthLimits",
     "Elements": [
-      { "Type": "Boolean", "ValueName": "IgnoreBandwidthLimitsOnLan", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "IgnoreBandwidthLimitsOnLan", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Enum", "ValueName": "StartDay", "Items": [
           { "DisplayName": "Sunday", "ValueType": "Decimal", "Data": "0" },
           { "DisplayName": "Monday", "ValueType": "Decimal", "Data": "1" },
@@ -5180,7 +5180,7 @@
     ],
     "Elements": [
       { "Type": "Text", "ValueName": "LockScreenImage", "Required": true },
-      { "Type": "Boolean", "ValueName": "LockScreenOverlaysDisabled", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" }
+      { "Type": "Boolean", "ValueName": "LockScreenOverlaysDisabled", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" }
     ]
   },
   {
@@ -8204,9 +8204,9 @@
       "HKCU\\Software\\Policies\\Microsoft\\Windows\\DriverSearching"
     ],
     "Elements": [
-      { "Type": "Boolean", "ValueName": "DontSearchFloppies", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "DontSearchCD", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "DontSearchWindowsUpdate", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" }
+      { "Type": "Boolean", "ValueName": "DontSearchFloppies", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "DontSearchCD", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "DontSearchWindowsUpdate", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" }
     ]
   },
   {
@@ -10569,8 +10569,8 @@
     ],
     "Elements": [
       { "Type": "Text", "ValueName": "CorporateWerServer", "Required": true, "MaxLength": "256" },
-      { "Type": "Boolean", "ValueName": "CorporateWerUseSSL", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "CorporateWerUploadOnFreeNetworksOnly", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "CorporateWerUseSSL", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "CorporateWerUploadOnFreeNetworksOnly", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Decimal", "ValueName": "CorporateWerPortNumber", "MinValue": "0", "MaxValue": "65535", "Required": true }
     ]
   },
@@ -12070,55 +12070,55 @@
       "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\DisableFRAdminPinByFolder"
     ],
     "Elements": [
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{3EB685DB-65F9-4CF6-A03A-E3EF65729F3D}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{625B53C3-AB48-4EC1-BA1F-A1EF4146FC19}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{FDD39AD0-238F-46AF-ADB4-6C85480369C7}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{33E28130-4E1E-4676-835A-98395C3BC3BB}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{4BD8D571-6D19-48D3-BE97-422220080E43}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{18989B1D-99B5-455B-841C-AB7C74E4DDFC}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{1777F761-68AD-4D8A-87BD-30B759FA33DD}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{56784854-C6CB-462b-8169-88E350ACB882}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{374DE290-123F-4565-9164-39C4925E467B}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{BFB9D5E0-C6A9-404C-B2B2-AE6DB6AF4968}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{7D1D3A04-DEBB-4115-95CF-2F29DA2920DA}"
         ]
       },
-      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "KeyPath": [
+      { "Type": "Boolean", "ValueName": "DisableFRAdminPinByFolder", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "KeyPath": [
           "HKCU\\Software\\Policies\\Microsoft\\Windows\\NetCache\\{4C5C32FF-BB9D-43B0-B5B4-2D72E54EAAA4}"
         ]
       }
@@ -18410,8 +18410,8 @@
         ]
       },
       { "Type": "Text", "ValueName": "AutomaticAccountManagementNameOrPrefix", "MaxLength": "20" },
-      { "Type": "Boolean", "ValueName": "AutomaticAccountManagementEnableAccount", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "AutomaticAccountManagementRandomizeName", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "AutomaticAccountManagementEnableAccount", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "AutomaticAccountManagementRandomizeName", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -26041,7 +26041,7 @@
     ],
     "Elements": [
       { "Type": "Text", "ValueName": "SeedServer" },
-      { "Type": "Boolean", "ValueName": "DontIncludeMicrosoftSeedServer", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" }
+      { "Type": "Boolean", "ValueName": "DontIncludeMicrosoftSeedServer", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" }
     ]
   },
   {
@@ -28213,7 +28213,7 @@
     "ValueName": "EnableTranscripting",
     "Elements": [
       { "Type": "Text", "ValueName": "OutputDirectory" },
-      { "Type": "Boolean", "ValueName": "EnableInvocationHeader", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "EnableInvocationHeader", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -28234,7 +28234,7 @@
     ],
     "ValueName": "EnableScriptBlockLogging",
     "Elements": [
-      { "Type": "Boolean", "ValueName": "EnableScriptBlockInvocationLogging", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "EnableScriptBlockInvocationLogging", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -34594,12 +34594,12 @@
     "Elements": [
       { "Type": "MultiText", "ValueName": "ErrorMessage", "MaxLength": "10240", "MaxStrings": "15" },
       { "Type": "MultiText", "ValueName": "EmailMessage", "MaxLength": "10240", "MaxStrings": "15" },
-      { "Type": "Boolean", "ValueName": "AllowEmailRequests", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "PutDataOwnerOnTo", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "PutAdminOnTo", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "IncludeDeviceClaims", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "IncludeUserClaims", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "GenerateLog", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "AllowEmailRequests", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "PutDataOwnerOnTo", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "PutAdminOnTo", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "IncludeDeviceClaims", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "IncludeUserClaims", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "GenerateLog", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Text", "ValueName": "AdditonalEmailTo", "MaxLength": "2048" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
@@ -35053,7 +35053,7 @@
     "ValueName": "LockedStartLayout",
     "Elements": [
       { "Type": "Text", "ValueName": "StartLayoutFile", "Expandable": true },
-      { "Type": "Boolean", "ValueName": "ReapplyStartLayoutEveryLogon", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" }
+      { "Type": "Boolean", "ValueName": "ReapplyStartLayoutEveryLogon", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" }
     ]
   },
   {
@@ -38743,7 +38743,7 @@
       "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services"
     ],
     "Elements": [
-      { "Type": "Boolean", "ValueName": "AllowExplicitLogonMethod", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "AllowExplicitLogonMethod", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Enum", "ValueName": "LogonMethod", "Items": [
           { "DisplayName": "Ask for credentials, use Negotiate protocol", "ValueType": "Decimal", "Data": "5" },
           { "DisplayName": "Ask for credentials, use NTLM protocol", "ValueType": "Decimal", "Data": "2" },
@@ -38769,7 +38769,7 @@
     ],
     "ValueName": "UseProxy",
     "Elements": [
-      { "Type": "Boolean", "ValueName": "AllowExplicitUseProxy", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "AllowExplicitUseProxy", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -38788,7 +38788,7 @@
       "HKCU\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\Terminal Services"
     ],
     "Elements": [
-      { "Type": "Boolean", "ValueName": "AllowExplicitProxyName", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "AllowExplicitProxyName", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Text", "ValueName": "ProxyName", "Required": true, "MaxLength": "260" }
     ]
   },
@@ -41139,7 +41139,7 @@
     "ClientExtension": "{169EBF44-942F-4C43-87CE-13C93996EBBE}",
     "ValueName": "Enabled",
     "Elements": [
-      { "Type": "Boolean", "ValueName": "RegisterInboxTemplates", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "RegisterInboxTemplates", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" },
       { "Type": "EnabledList", "ValueName": "Enabled", "KeyPath": [
@@ -41221,7 +41221,7 @@
     ],
     "Elements": [
       { "Type": "Text", "ValueName": "SettingsTemplateCatalogPath", "Required": true, "Expandable": true },
-      { "Type": "Boolean", "ValueName": "OverrideMSTemplates", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" }
+      { "Type": "Boolean", "ValueName": "OverrideMSTemplates", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" }
     ]
   },
   {
@@ -44967,7 +44967,7 @@
           { "DisplayName": "External", "ValueType": "String", "Data": "External" }
         ], "Required": true
       },
-      { "Type": "Boolean", "ValueName": "SettingsImportNotifyEnabled", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "SettingsImportNotifyEnabled", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Decimal", "ValueName": "SettingsImportNotifyDelayInSeconds", "MinValue": "0", "MaxValue": "4294967200", "Required": false, "StoreAsText": false }
     ]
   },
@@ -45319,8 +45319,8 @@
     "Elements": [
       { "Type": "Text", "ValueName": "ProfileQuotaMessage" },
       { "Type": "Decimal", "ValueName": "MaxProfileSize", "MinValue": "300", "MaxValue": "30000000", "Required": true },
-      { "Type": "Boolean", "ValueName": "IncludeRegInProQuota", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "WarnUser", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "IncludeRegInProQuota", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "WarnUser", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Decimal", "ValueName": "WarnUserTimeout", "MinValue": "0", "MaxValue": null, "Required": true }
     ]
   },
@@ -54601,7 +54601,7 @@
           { "DisplayName": "7 - Auto Download, Notify to install, Notify to Restart", "ValueType": "Decimal", "Data": "7" }
         ], "Required": true
       },
-      { "Type": "Boolean", "ValueName": "AutomaticMaintenanceEnabled", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "AutomaticMaintenanceEnabled", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Enum", "ValueName": "ScheduledInstallDay", "Items": [
           { "DisplayName": "0 - Every day", "ValueType": "Decimal", "Data": "0" },
           { "DisplayName": "1 - Every Sunday", "ValueType": "Decimal", "Data": "1" },
@@ -54641,12 +54641,12 @@
           { "DisplayName": "23:00", "ValueType": "Decimal", "Data": "23" }
         ], "Required": true
       },
-      { "Type": "Boolean", "ValueName": "AllowMUUpdateService", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "ScheduledInstallEveryWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "ScheduledInstallFirstWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "ScheduledInstallSecondWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "ScheduledInstallThirdWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "ScheduledInstallFourthWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "AllowMUUpdateService", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "ScheduledInstallEveryWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "ScheduledInstallFirstWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "ScheduledInstallSecondWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "ScheduledInstallThirdWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "ScheduledInstallFourthWeek", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "0" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "1" }
     ]
@@ -54668,8 +54668,8 @@
       { "Type": "Text", "ValueName": "WUServer", "Required": true },
       { "Type": "Text", "ValueName": "WUStatusServer", "Required": true },
       { "Type": "Text", "ValueName": "UpdateServiceUrlAlternate", "Required": false },
-      { "Type": "Boolean", "ValueName": "FillEmptyContentUrls", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "Required": false },
-      { "Type": "Boolean", "ValueName": "DoNotEnforceEnterpriseTLSCertPinningForUpdateDetection", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0", "Required": false },
+      { "Type": "Boolean", "ValueName": "FillEmptyContentUrls", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "Required": false },
+      { "Type": "Boolean", "ValueName": "DoNotEnforceEnterpriseTLSCertPinningForUpdateDetection", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete", "Required": false },
       { "Type": "Enum", "ValueName": "SetProxyBehaviorForUpdateDetection", "Items": [
           { "DisplayName": "Only use system proxy for detecting updates (default)", "ValueType": "Decimal", "Data": "0" },
           { "DisplayName": "Allow user proxy to be used as a fallback if detection using system proxy fails", "ValueType": "Decimal", "Data": "1" }
@@ -55720,7 +55720,7 @@
           { "DisplayName": "2 \u2013 Disable all notifications, including restart warnings", "ValueType": "Decimal", "Data": "2" }
         ], "Required": true
       },
-      { "Type": "Boolean", "ValueName": "NoUpdateNotificationsDuringActiveHours", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "NoUpdateNotificationsDuringActiveHours", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -55785,7 +55785,7 @@
           { "DisplayName": "7", "ValueType": "Decimal", "Data": "7" }
         ], "Required": true
       },
-      { "Type": "Boolean", "ValueName": "ConfigureDeadlineNoAutoRebootForFeatureUpdates", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "ConfigureDeadlineNoAutoRebootForFeatureUpdates", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -55850,7 +55850,7 @@
           { "DisplayName": "7", "ValueType": "Decimal", "Data": "7" }
         ], "Required": true
       },
-      { "Type": "Boolean", "ValueName": "ConfigureDeadlineNoAutoRebootForQualityUpdates", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "ConfigureDeadlineNoAutoRebootForQualityUpdates", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -55911,13 +55911,13 @@
           { "DisplayName": "Monthly", "ValueType": "Decimal", "Data": "4" }
         ], "Required": true
       },
-      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklySunday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyMonday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyTuesday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyWednesday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyThursday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyFriday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
-      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklySaturday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Decimal", "FalseValue": "0" },
+      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklySunday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyMonday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyTuesday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyWednesday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyThursday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklyFriday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
+      { "Type": "Boolean", "ValueName": "MaintenanceWindowWeeklySaturday", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Enum", "ValueName": "MaintenanceWindowMonthlySchedule", "Items": [
           { "DisplayName": "Date-based", "ValueType": "Decimal", "Data": "1" },
           { "DisplayName": "Week-based", "ValueType": "Decimal", "Data": "2" },

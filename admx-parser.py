@@ -442,11 +442,11 @@ class AdmxParser:
                         "Type": "Boolean",
                         "ValueName": element.get("valueName"),
                     }
-                    # without trueValue/falseValue the ADMX default is decimal 1 and 0
-                    for label, default in (("True", "1"), ("False", "0")):
+                    # without trueValue gpedit writes decimal 1, without falseValue it deletes the value
+                    for label, default in (("True", {"ValueType": "Decimal", "Data": "1"}), ("False", {"ValueType": "Delete"})):
                         value = self._extract_typed_value(element.find(q(f"{label.lower()}Value")), q)
                         if not value:
-                            value = {"ValueType": "Decimal", "Data": default}
+                            value = default
                         record[f"{label}Type"] = value["ValueType"]
                         if "Data" in value:
                             record[f"{label}Value"] = value["Data"]

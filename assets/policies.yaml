@@ -5937,8 +5937,7 @@
     ValueName: UseSystemMaximum
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Decimal
     ValueName: MaxTransferRateOffSchedule
     MinValue: '0'
@@ -5981,8 +5980,7 @@
     ValueName: IgnoreBandwidthLimitsOnLan
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Enum
     ValueName: StartDay
     Items:
@@ -9384,8 +9382,7 @@
     ValueName: LockScreenOverlaysDisabled
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
 - File: Cpls.admx
   CategoryName: Users
   CategoryKey: Cpls:Users
@@ -15043,20 +15040,17 @@
     ValueName: DontSearchFloppies
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: DontSearchCD
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: DontSearchWindowsUpdate
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
 - File: DeviceSetup.admx
   CategoryName: DriverInstall_Category
   CategoryKey: DeviceInstallation:DriverInstall_Category
@@ -19643,14 +19637,12 @@
     ValueName: CorporateWerUseSSL
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: CorporateWerUploadOnFreeNetworksOnly
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Decimal
     ValueName: CorporateWerPortNumber
     MinValue: '0'
@@ -22209,104 +22201,91 @@
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{3EB685DB-65F9-4CF6-A03A-E3EF65729F3D}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{B4BFCC3A-DB2C-424C-B029-7FE99A87C641}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{625B53C3-AB48-4EC1-BA1F-A1EF4146FC19}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{FDD39AD0-238F-46AF-ADB4-6C85480369C7}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{33E28130-4E1E-4676-835A-98395C3BC3BB}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{4BD8D571-6D19-48D3-BE97-422220080E43}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{18989B1D-99B5-455B-841C-AB7C74E4DDFC}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{1777F761-68AD-4D8A-87BD-30B759FA33DD}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{56784854-C6CB-462b-8169-88E350ACB882}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{374DE290-123F-4565-9164-39C4925E467B}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{BFB9D5E0-C6A9-404C-B2B2-AE6DB6AF4968}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{7D1D3A04-DEBB-4115-95CF-2F29DA2920DA}
   - Type: Boolean
     ValueName: DisableFRAdminPinByFolder
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     KeyPath:
     - HKCU\Software\Policies\Microsoft\Windows\NetCache\{4C5C32FF-BB9D-43B0-B5B4-2D72E54EAAA4}
 - File: FolderRedirection.admx
@@ -36020,14 +35999,12 @@
     ValueName: AutomaticAccountManagementEnableAccount
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: AutomaticAccountManagementRandomizeName
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -53084,8 +53061,7 @@
     ValueName: DontIncludeMicrosoftSeedServer
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
 - File: p2p-pnrp.admx
   CategoryName: PNRP_LinkLocal
   CategoryKey: p2p-pnrp:PNRP_LinkLocal
@@ -57201,8 +57177,7 @@
     ValueName: EnableInvocationHeader
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -57247,8 +57222,7 @@
     ValueName: EnableScriptBlockInvocationLogging
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -69156,38 +69130,32 @@
     ValueName: AllowEmailRequests
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: PutDataOwnerOnTo
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: PutAdminOnTo
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: IncludeDeviceClaims
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: IncludeUserClaims
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: GenerateLog
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Text
     ValueName: AdditonalEmailTo
     MaxLength: '2048'
@@ -69917,8 +69885,7 @@
     ValueName: ReapplyStartLayoutEveryLogon
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
 - File: StartMenu.admx
   CategoryName: StartMenu
   CategoryKey: Windows:StartMenu
@@ -76808,8 +76775,7 @@
     ValueName: AllowExplicitLogonMethod
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Enum
     ValueName: LogonMethod
     Items:
@@ -76882,8 +76848,7 @@
     ValueName: AllowExplicitUseProxy
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -76934,8 +76899,7 @@
     ValueName: AllowExplicitProxyName
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Text
     ValueName: ProxyName
     Required: true
@@ -82077,8 +82041,7 @@
     ValueName: RegisterInboxTemplates
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -82222,8 +82185,7 @@
     ValueName: OverrideMSTemplates
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
 - File: UserExperienceVirtualization.admx
   CategoryName: Applications
   CategoryKey: UserExperienceVirtualization:Applications
@@ -87854,8 +87816,7 @@
     ValueName: SettingsImportNotifyEnabled
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Decimal
     ValueName: SettingsImportNotifyDelayInSeconds
     MinValue: '0'
@@ -88600,14 +88561,12 @@
     ValueName: IncludeRegInProQuota
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: WarnUser
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Decimal
     ValueName: WarnUserTimeout
     MinValue: '0'
@@ -107432,8 +107391,7 @@
     ValueName: AutomaticMaintenanceEnabled
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Enum
     ValueName: ScheduledInstallDay
     Items:
@@ -107545,38 +107503,32 @@
     ValueName: AllowMUUpdateService
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: ScheduledInstallEveryWeek
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: ScheduledInstallFirstWeek
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: ScheduledInstallSecondWeek
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: ScheduledInstallThirdWeek
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: ScheduledInstallFourthWeek
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '0'
@@ -107681,15 +107633,13 @@
     ValueName: FillEmptyContentUrls
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     Required: false
   - Type: Boolean
     ValueName: DoNotEnforceEnterpriseTLSCertPinningForUpdateDetection
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
     Required: false
   - Type: Enum
     ValueName: SetProxyBehaviorForUpdateDetection
@@ -109953,8 +109903,7 @@
     ValueName: NoUpdateNotificationsDuringActiveHours
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -110141,8 +110090,7 @@
     ValueName: ConfigureDeadlineNoAutoRebootForFeatureUpdates
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -110329,8 +110277,7 @@
     ValueName: ConfigureDeadlineNoAutoRebootForQualityUpdates
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -110545,44 +110492,37 @@
     ValueName: MaintenanceWindowWeeklySunday
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: MaintenanceWindowWeeklyMonday
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: MaintenanceWindowWeeklyTuesday
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: MaintenanceWindowWeeklyWednesday
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: MaintenanceWindowWeeklyThursday
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: MaintenanceWindowWeeklyFriday
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Boolean
     ValueName: MaintenanceWindowWeeklySaturday
     TrueType: Decimal
     TrueValue: '1'
-    FalseType: Decimal
-    FalseValue: '0'
+    FalseType: Delete
   - Type: Enum
     ValueName: MaintenanceWindowMonthlySchedule
     Items:
