@@ -46,10 +46,6 @@ python admx-parser.py [FLAGS]
 | `--categories-output PATH` | Custom destination for category metadata JSON (I use it for my website/app, if not trying to create a GUI using policies.json then this has no actual use) | `policyCategories.json` next to output |
 | `-h, --help` | Shows flags from above | - |
 
-The two outputs must be distinct files. The parser stages both before replacing either and attempts to restore the previous policy file if the category replacement fails.
-
-The default obsolete filter uses policy-level statements in the `en-US` resources regardless of the output language. It keeps policies when no such statement is available. The [ADMX schema](https://learn.microsoft.com/en-us/openspecs/windows_protocols/ms-gpreg/81a89003-5121-4216-b788-fde8daa71c78) supplies decimal bounds of 0 and 9999 when omitted. If an imported category is unavailable, its key starts with `?` followed by the missing namespace or prefix.
-
 ### Examples
 
 ```powershell
