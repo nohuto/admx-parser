@@ -1,0 +1,6 @@
+target-version = "py38"
+line-length = 80
+
+[format]
+quote-style = "single"
+line-ending = "lf"

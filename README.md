@@ -17,6 +17,12 @@ This tool scans a Windows PolicyDefinitions directory (ADMX/ADML) and exports ev
 - Python 3.8+
 - `pip install pyyaml` for YAML output
 
+## Formatting
+
+Install Ruff in a virtual environment with `python -m pip install -r requirements-dev.txt`.
+Run `python -m ruff format admx-parser.py` to format the parser or
+`python -m ruff format --check admx-parser.py` to check it without editing.
+
 ## Usage
 
 ```powershell
