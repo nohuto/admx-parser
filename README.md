@@ -1,6 +1,8 @@
 # Windows ADMX Parser
 
-This tool scans a Windows PolicyDefinitions directory (ADMX/ADML) and exports every policy definition into a structured JSON or YAML file. This was made for being able to quickly search for any string in LGPE to see the data/value/key/description. I personally used it in the [win-config](https://github.com/nohuto/win-config) project for several options. This small parser project was inspired by the [WindowsAdmxParser](https://github.com/innovatodev/WindowsAdmxParser) powershell module. However, since it's not entirely correct (sometimes `KeyName` is displayed instead of `ValueName`), the class is not inserted directly into `KeyPath` and `KeyNames` is not inserted directly into `KeyPath`.
+Scans a Windows PolicyDefinitions directory (ADMX/ADML) and exports every policy definition into a structured JSON or YAML file, I personally used it in the [win-config](https://github.com/nohuto/win-config) project for several options. 
+
+This small parser was inspired by the [WindowsAdmxParser](https://github.com/innovatodev/WindowsAdmxParser) powershell module, however, since it's not entirely correct (sometimes `KeyName` is displayed instead of `ValueName`), the class isnt inserted directly into `KeyPath` and `KeyNames` isnt inserted directly into `KeyPath`.
 
 ## Features
 
@@ -17,12 +19,6 @@ This tool scans a Windows PolicyDefinitions directory (ADMX/ADML) and exports ev
 - Python 3.8+
 - `pip install pyyaml` for YAML output
 
-## Formatting
-
-Install Ruff in a virtual environment with `python -m pip install -r requirements-dev.txt`.
-Run `python -m ruff format admx-parser.py` to format the parser or
-`python -m ruff format --check admx-parser.py` to check it without editing.
-
 ## Usage
 
 ```powershell
@@ -34,9 +30,9 @@ python admx-parser.py [FLAGS]
 | Flag | Description | Default |
 | --- | --- | --- |
 | `-d, --definitions PATH` | PolicyDefinitions directory | `C:\Windows\PolicyDefinitions` |
-| `-l, --language LANG` | Look up strings in the listed folders in order (repeatable). Explicit folders replace auto-discovery. | Sorted folders, then `en-US` |
-| `-i, --ignore NAME` | Skip policies from a file by name with or without `.admx` (repeatable). Other files can still use its categories. | None |
-| `--class {Machine,User,Both}` | Match an exact ADMX class (repeatable). Include `Both` explicitly when needed. | All |
+| `-l, --language LANG` | Look up strings in the listed folders in order (repeatable) | Sorted folders, then `en-US` |
+| `-i, --ignore NAME` | Skip policies from a file by name with or without `.admx` (repeatable) s| None |
+| `--class {Machine,User,Both}` | Match an exact ADMX class (repeatable), include `Both` explicitly when needed | All |
 | `--category TEXT` | Filter by internal category name substring | None |
 | `--policy TEXT` | Filter by policy/display name substring | None |
 | `--include-obsolete` | Include policies explicitly marked deprecated, obsolete or unsupported in the English explanation | Off |
@@ -67,8 +63,6 @@ python admx-parser.py -d W11-25H2-V3-PolicyDefinitions -l en-US --include-obsole
 ```
 
 ## Output Structure
-
-The examples use [Microsoft's Windows 11 25H2 V3.0 templates](https://www.microsoft.com/en-us/download/details.aspx?id=108542). The same support ID can have different meanings in different namespaces. For example, `Windows_6_3ToVista` in Windows.admx describes client versions only, while VolumeEncryption.admx includes server versions.
 
 - [assets\policies.json](https://github.com/nohuto/admx-parser/blob/main/assets/policies.json)  
 - [assets\policyCategories.json](https://github.com/nohuto/admx-parser/blob/main/assets/policyCategories.json)  
