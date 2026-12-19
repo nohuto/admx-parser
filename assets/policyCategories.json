@@ -5497,21 +5497,6 @@
         }
       ]
     },
-    "TerminalServer:AutoSubscription": {
-      "name": "AutoSubscription",
-      "displayName": "AutoSubscription",
-      "parent": "",
-      "file": "TerminalServer.admx",
-      "explainText": "",
-      "missing": true,
-      "path": [
-        {
-          "key": "TerminalServer:AutoSubscription",
-          "name": "AutoSubscription",
-          "displayName": "AutoSubscription"
-        }
-      ]
-    },
     "TextInput:TextInput": {
       "name": "TextInput",
       "displayName": "Text Input",
@@ -6147,20 +6132,10 @@
     "WindowsBackup:BackupServer": {
       "name": "BackupServer",
       "displayName": "Server",
-      "parent": "WindowsBackup:Backup",
+      "parent": "?Microsoft.Policies.Backup:Backup",
       "file": "WindowsBackup.admx",
       "explainText": "",
       "path": [
-        {
-          "key": "Windows:WindowsComponents",
-          "name": "WindowsComponents",
-          "displayName": "Windows Components"
-        },
-        {
-          "key": "WindowsBackup:Backup",
-          "name": "Backup",
-          "displayName": "Backup"
-        },
         {
           "key": "WindowsBackup:BackupServer",
           "name": "BackupServer",
@@ -8007,12 +7982,27 @@
         }
       ]
     },
-    "inetres:IZ_RestrictedSitesZoneLockdown": {
-      "name": "IZ_RestrictedSitesZoneLockdown",
-      "displayName": "Locked-Down Restricted Sites Zone",
+    "TerminalServer:AutoSubscription": {
+      "name": "AutoSubscription",
+      "displayName": "AutoSubscription",
+      "parent": "",
+      "file": "TerminalServer.admx",
+      "explainText": "",
+      "missing": true,
+      "path": [
+        {
+          "key": "TerminalServer:AutoSubscription",
+          "name": "AutoSubscription",
+          "displayName": "AutoSubscription"
+        }
+      ]
+    },
+    "inetres:IZ_TrustedSitesZoneLockdown": {
+      "name": "IZ_TrustedSitesZoneLockdown",
+      "displayName": "Locked-Down Trusted Sites Zone",
       "parent": "inetres:IZ_SecurityPage",
       "file": "inetres.admx",
-      "explainText": "The settings in this zone apply only if the Restricted Zone is in 'lockdown' mode, such as when the Network Protocol Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Restricted Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the relevant behavior is strictly blocked, preventing the zone from operating with the standard (non-lockdown) zone's setting.",
+      "explainText": "The settings in this zone apply only if the Trusted Zone is in 'lockdown' mode, such as when the Network Protocol Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Trusted Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the user is presented with a Notification bar, and may allow the zone to operate with the standard (non-lockdown) zone's setting.",
       "path": [
         {
           "key": "Windows:WindowsComponents",
@@ -8035,9 +8025,9 @@
           "displayName": "Security Page"
         },
         {
-          "key": "inetres:IZ_RestrictedSitesZoneLockdown",
-          "name": "IZ_RestrictedSitesZoneLockdown",
-          "displayName": "Locked-Down Restricted Sites Zone"
+          "key": "inetres:IZ_TrustedSitesZoneLockdown",
+          "name": "IZ_TrustedSitesZoneLockdown",
+          "displayName": "Locked-Down Trusted Sites Zone"
         }
       ]
     },
@@ -8113,12 +8103,12 @@
         }
       ]
     },
-    "inetres:IZ_InternetZoneLockdown": {
-      "name": "IZ_InternetZoneLockdown",
-      "displayName": "Locked-Down Internet Zone",
+    "inetres:IZ_TrustedSitesZone": {
+      "name": "IZ_TrustedSitesZone",
+      "displayName": "Trusted Sites Zone",
       "parent": "inetres:IZ_SecurityPage",
       "file": "inetres.admx",
-      "explainText": "The settings in this zone apply only if the Internet Zone is in 'lockdown' mode, such as when the Network Protocol Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Internet Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the user is presented with a Notification bar, and may allow the zone to operate with the standard (non-lockdown) zone's setting.",
+      "explainText": "",
       "path": [
         {
           "key": "Windows:WindowsComponents",
@@ -8141,18 +8131,18 @@
           "displayName": "Security Page"
         },
         {
-          "key": "inetres:IZ_InternetZoneLockdown",
-          "name": "IZ_InternetZoneLockdown",
-          "displayName": "Locked-Down Internet Zone"
+          "key": "inetres:IZ_TrustedSitesZone",
+          "name": "IZ_TrustedSitesZone",
+          "displayName": "Trusted Sites Zone"
         }
       ]
     },
-    "inetres:IZ_TrustedSitesZoneLockdown": {
-      "name": "IZ_TrustedSitesZoneLockdown",
-      "displayName": "Locked-Down Trusted Sites Zone",
+    "inetres:IZ_RestrictedSitesZoneLockdown": {
+      "name": "IZ_RestrictedSitesZoneLockdown",
+      "displayName": "Locked-Down Restricted Sites Zone",
       "parent": "inetres:IZ_SecurityPage",
       "file": "inetres.admx",
-      "explainText": "The settings in this zone apply only if the Trusted Zone is in 'lockdown' mode, such as when the Network Protocol Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Trusted Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the user is presented with a Notification bar, and may allow the zone to operate with the standard (non-lockdown) zone's setting.",
+      "explainText": "The settings in this zone apply only if the Restricted Zone is in 'lockdown' mode, such as when the Network Protocol Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Restricted Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the relevant behavior is strictly blocked, preventing the zone from operating with the standard (non-lockdown) zone's setting.",
       "path": [
         {
           "key": "Windows:WindowsComponents",
@@ -8175,77 +8165,9 @@
           "displayName": "Security Page"
         },
         {
-          "key": "inetres:IZ_TrustedSitesZoneLockdown",
-          "name": "IZ_TrustedSitesZoneLockdown",
-          "displayName": "Locked-Down Trusted Sites Zone"
-        }
-      ]
-    },
-    "inetres:IZ_IntranetZoneLockdown": {
-      "name": "IZ_IntranetZoneLockdown",
-      "displayName": "Locked-Down Intranet Zone",
-      "parent": "inetres:IZ_SecurityPage",
-      "file": "inetres.admx",
-      "explainText": "The settings in this zone apply only if the Intranet Zone is in 'lockdown' mode, such as when the Network Protocol Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Intranet Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the user is presented with a Notification bar, and may allow the zone to operate with the standard (non-lockdown) zone's setting.",
-      "path": [
-        {
-          "key": "Windows:WindowsComponents",
-          "name": "WindowsComponents",
-          "displayName": "Windows Components"
-        },
-        {
-          "key": "inetres:InternetExplorer",
-          "name": "InternetExplorer",
-          "displayName": "Internet Explorer"
-        },
-        {
-          "key": "inetres:InternetCPL",
-          "name": "InternetCPL",
-          "displayName": "Internet Control Panel"
-        },
-        {
-          "key": "inetres:IZ_SecurityPage",
-          "name": "IZ_SecurityPage",
-          "displayName": "Security Page"
-        },
-        {
-          "key": "inetres:IZ_IntranetZoneLockdown",
-          "name": "IZ_IntranetZoneLockdown",
-          "displayName": "Locked-Down Intranet Zone"
-        }
-      ]
-    },
-    "inetres:IZ_LocalMachineZoneLockdown": {
-      "name": "IZ_LocalMachineZoneLockdown",
-      "displayName": "Locked-Down Local Machine Zone",
-      "parent": "inetres:IZ_SecurityPage",
-      "file": "inetres.admx",
-      "explainText": "The settings in this zone apply only if the Local Machine Zone is in 'lockdown' mode, such as when the Local Machine Zone Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Local Machine Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the user is presented with a Notification bar, and may allow the zone to operate with the standard (non-lockdown) zone's setting.",
-      "path": [
-        {
-          "key": "Windows:WindowsComponents",
-          "name": "WindowsComponents",
-          "displayName": "Windows Components"
-        },
-        {
-          "key": "inetres:InternetExplorer",
-          "name": "InternetExplorer",
-          "displayName": "Internet Explorer"
-        },
-        {
-          "key": "inetres:InternetCPL",
-          "name": "InternetCPL",
-          "displayName": "Internet Control Panel"
-        },
-        {
-          "key": "inetres:IZ_SecurityPage",
-          "name": "IZ_SecurityPage",
-          "displayName": "Security Page"
-        },
-        {
-          "key": "inetres:IZ_LocalMachineZoneLockdown",
-          "name": "IZ_LocalMachineZoneLockdown",
-          "displayName": "Locked-Down Local Machine Zone"
+          "key": "inetres:IZ_RestrictedSitesZoneLockdown",
+          "name": "IZ_RestrictedSitesZoneLockdown",
+          "displayName": "Locked-Down Restricted Sites Zone"
         }
       ]
     },
@@ -8283,12 +8205,12 @@
         }
       ]
     },
-    "inetres:IZ_InternetZone": {
-      "name": "IZ_InternetZone",
-      "displayName": "Internet Zone",
+    "inetres:IZ_LocalMachineZoneLockdown": {
+      "name": "IZ_LocalMachineZoneLockdown",
+      "displayName": "Locked-Down Local Machine Zone",
       "parent": "inetres:IZ_SecurityPage",
       "file": "inetres.admx",
-      "explainText": "",
+      "explainText": "The settings in this zone apply only if the Local Machine Zone is in 'lockdown' mode, such as when the Local Machine Zone Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Local Machine Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the user is presented with a Notification bar, and may allow the zone to operate with the standard (non-lockdown) zone's setting.",
       "path": [
         {
           "key": "Windows:WindowsComponents",
@@ -8311,15 +8233,15 @@
           "displayName": "Security Page"
         },
         {
-          "key": "inetres:IZ_InternetZone",
-          "name": "IZ_InternetZone",
-          "displayName": "Internet Zone"
+          "key": "inetres:IZ_LocalMachineZoneLockdown",
+          "name": "IZ_LocalMachineZoneLockdown",
+          "displayName": "Locked-Down Local Machine Zone"
         }
       ]
     },
-    "inetres:IZ_TrustedSitesZone": {
-      "name": "IZ_TrustedSitesZone",
-      "displayName": "Trusted Sites Zone",
+    "inetres:IZ_LocalMachineZone": {
+      "name": "IZ_LocalMachineZone",
+      "displayName": "Local Machine Zone",
       "parent": "inetres:IZ_SecurityPage",
       "file": "inetres.admx",
       "explainText": "",
@@ -8345,9 +8267,43 @@
           "displayName": "Security Page"
         },
         {
-          "key": "inetres:IZ_TrustedSitesZone",
-          "name": "IZ_TrustedSitesZone",
-          "displayName": "Trusted Sites Zone"
+          "key": "inetres:IZ_LocalMachineZone",
+          "name": "IZ_LocalMachineZone",
+          "displayName": "Local Machine Zone"
+        }
+      ]
+    },
+    "inetres:IZ_IntranetZoneLockdown": {
+      "name": "IZ_IntranetZoneLockdown",
+      "displayName": "Locked-Down Intranet Zone",
+      "parent": "inetres:IZ_SecurityPage",
+      "file": "inetres.admx",
+      "explainText": "The settings in this zone apply only if the Intranet Zone is in 'lockdown' mode, such as when the Network Protocol Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Intranet Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the user is presented with a Notification bar, and may allow the zone to operate with the standard (non-lockdown) zone's setting.",
+      "path": [
+        {
+          "key": "Windows:WindowsComponents",
+          "name": "WindowsComponents",
+          "displayName": "Windows Components"
+        },
+        {
+          "key": "inetres:InternetExplorer",
+          "name": "InternetExplorer",
+          "displayName": "Internet Explorer"
+        },
+        {
+          "key": "inetres:InternetCPL",
+          "name": "InternetCPL",
+          "displayName": "Internet Control Panel"
+        },
+        {
+          "key": "inetres:IZ_SecurityPage",
+          "name": "IZ_SecurityPage",
+          "displayName": "Security Page"
+        },
+        {
+          "key": "inetres:IZ_IntranetZoneLockdown",
+          "name": "IZ_IntranetZoneLockdown",
+          "displayName": "Locked-Down Intranet Zone"
         }
       ]
     },
@@ -8385,9 +8341,43 @@
         }
       ]
     },
-    "inetres:IZ_LocalMachineZone": {
-      "name": "IZ_LocalMachineZone",
-      "displayName": "Local Machine Zone",
+    "inetres:IZ_InternetZoneLockdown": {
+      "name": "IZ_InternetZoneLockdown",
+      "displayName": "Locked-Down Internet Zone",
+      "parent": "inetres:IZ_SecurityPage",
+      "file": "inetres.admx",
+      "explainText": "The settings in this zone apply only if the Internet Zone is in 'lockdown' mode, such as when the Network Protocol Lockdown security feature is in effect. If the zone is locked down, these URL action settings do not override the standard Internet Zone settings, but are compared against them. If the settings for that URL action in the two zones are the same, then that setting is used. Otherwise, the user is presented with a Notification bar, and may allow the zone to operate with the standard (non-lockdown) zone's setting.",
+      "path": [
+        {
+          "key": "Windows:WindowsComponents",
+          "name": "WindowsComponents",
+          "displayName": "Windows Components"
+        },
+        {
+          "key": "inetres:InternetExplorer",
+          "name": "InternetExplorer",
+          "displayName": "Internet Explorer"
+        },
+        {
+          "key": "inetres:InternetCPL",
+          "name": "InternetCPL",
+          "displayName": "Internet Control Panel"
+        },
+        {
+          "key": "inetres:IZ_SecurityPage",
+          "name": "IZ_SecurityPage",
+          "displayName": "Security Page"
+        },
+        {
+          "key": "inetres:IZ_InternetZoneLockdown",
+          "name": "IZ_InternetZoneLockdown",
+          "displayName": "Locked-Down Internet Zone"
+        }
+      ]
+    },
+    "inetres:IZ_InternetZone": {
+      "name": "IZ_InternetZone",
+      "displayName": "Internet Zone",
       "parent": "inetres:IZ_SecurityPage",
       "file": "inetres.admx",
       "explainText": "",
@@ -8413,9 +8403,9 @@
           "displayName": "Security Page"
         },
         {
-          "key": "inetres:IZ_LocalMachineZone",
-          "name": "IZ_LocalMachineZone",
-          "displayName": "Local Machine Zone"
+          "key": "inetres:IZ_InternetZone",
+          "name": "IZ_InternetZone",
+          "displayName": "Internet Zone"
         }
       ]
     }

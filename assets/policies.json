@@ -10664,7 +10664,7 @@
       },
       { "Type": "Decimal", "ValueName": "MaxQueueCount", "MinValue": "0", "MaxValue": "1000" },
       { "Type": "Decimal", "ValueName": "MaxQueueSize", "MinValue": "0", "MaxValue": "1024" },
-      { "Type": "Decimal", "ValueName": "MinFreeDiskSpace", "MinValue": "0", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "MinFreeDiskSpace", "MinValue": "0", "MaxValue": "9999" },
       { "Type": "Decimal", "ValueName": "QueuePesterInterval", "MinValue": "0", "MaxValue": "90" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "0" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "1" }
@@ -10749,7 +10749,7 @@
     "PolicyName": "WerDefaultConsent_1",
     "Class": "User",
     "NameSpace": "Microsoft.Policies.WindowsErrorReporting",
-    "Supported": "Windows_6_3ToVista - Windows Server 2012 R2, Windows 8.1, Windows Server 2012, Windows 8, Windows Server 2008, Windows 7, and Windows Vista",
+    "Supported": "Windows_6_3ToVista - Windows 8.1, Windows 8, Windows 7, and Windows Vista only",
     "DisplayName": "Configure Default consent",
     "ExplainText": "This policy setting determines the default consent behavior of Windows Error Reporting.\n\nIf you enable this policy setting, you can set the default consent handling for error reports. The following list describes the Consent level settings that are available in the pull-down menu in this policy setting:\n\n- Always ask before sending data: Windows prompts users for consent to send reports.\n\n- Send parameters: Only the minimum data that is required to check for an existing solution is sent automatically, and Windows prompts users for consent to send any additional data that is requested by Microsoft.\n\n- Send parameters and safe additional data: the minimum data that is required to check for an existing solution, along with data which Windows has determined (within a high probability) does not contain personally-identifiable information is sent automatically, and Windows prompts the user for consent to send any additional data that is requested by Microsoft.\n\n- Send all data: any error reporting data requested by Microsoft is sent automatically.\n\nIf this policy setting is disabled or not configured, then the consent level defaults to the highest-privacy setting: Always ask before sending data.",
     "KeyPath": [
@@ -10772,7 +10772,7 @@
     "PolicyName": "WerDefaultConsent_2",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsErrorReporting",
-    "Supported": "Windows_6_3ToVista - Windows Server 2012 R2, Windows 8.1, Windows Server 2012, Windows 8, Windows Server 2008, Windows 7, and Windows Vista",
+    "Supported": "Windows_6_3ToVista - Windows 8.1, Windows 8, Windows 7, and Windows Vista only",
     "DisplayName": "Configure Default consent",
     "ExplainText": "This policy setting determines the default consent behavior of Windows Error Reporting.\n\nIf you enable this policy setting, you can set the default consent handling for error reports. The following list describes the Consent level settings that are available in the pull-down menu in this policy setting:\n\n- Always ask before sending data: Windows prompts users for consent to send reports.\n\n- Send parameters: Only the minimum data that is required to check for an existing solution is sent automatically, and Windows prompts users for consent to send any additional data that is requested by Microsoft.\n\n- Send parameters and safe additional data: the minimum data that is required to check for an existing solution, along with data which Windows has determined (within a high probability) does not contain personally-identifiable information is sent automatically, and Windows prompts the user for consent to send any additional data that is requested by Microsoft.\n\n- Send all data: any error reporting data requested by Microsoft is sent automatically.\n\nIf this policy setting is disabled or not configured, then the consent level defaults to the highest-privacy setting: Always ask before sending data.",
     "KeyPath": [
@@ -10822,7 +10822,7 @@
       "HKLM\\Software\\Policies\\Microsoft\\Windows\\EventLog\\EventForwarding"
     ],
     "Elements": [
-      { "Type": "Decimal", "ValueName": "MaxForwardingRate", "MinValue": "0", "MaxValue": null }
+      { "Type": "Decimal", "ValueName": "MaxForwardingRate", "MinValue": "0", "MaxValue": "9999" }
     ]
   },
   {
@@ -24127,7 +24127,7 @@
     "PolicyName": "Netlogon_BlockNetbiosDiscovery",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.NetLogon",
-    "Supported": "Windows10 - At least Microsoft Windows 10 or later",
+    "Supported": "Windows10",
     "DisplayName": "Block NetBIOS-based discovery for domain controller location",
     "ExplainText": "This policy setting allows you to control whether domain controller (DC) location algorithm uses NetBIOS_based discovery for domain controller location.\n\nIf you enable or do not configure this policy setting, the DC location algorithm will never use NetBIOS-based discovery. This is the default behavior.\n\nIf you disable this policy setting, the DC location algorithm may use NetBIOS-based discovery when necessary. The final behavior is further governed by the AvoidFallbackNetbiosDiscovery setting.\n\nNetBIOS-based discovery is considered unsecure, has many limitations, and will be deprecated in a future release. For these reasons, NetBIOS-based discovery is not recommended. See https://aka.ms/dclocatornetbiosdeprecation for more information.",
     "KeyPath": [
@@ -24180,7 +24180,7 @@
     "PolicyName": "Netlogon_DnsSrvRecordUseLowerCaseHostNames",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.NetLogon",
-    "Supported": "WindowsServer2008 - At least Windows Server 2008",
+    "Supported": "WindowsServer2008",
     "DisplayName": "Use lowercase DNS host names when registering domain controller SRV records",
     "ExplainText": "This policy setting configures whether the domain controllers to which this setting is applied will lowercase their DNS host name when registering SRV records.\n\nIf enabled, domain controllers will lowercase their DNS host name when registering domain controller SRV records. A best-effort attempt will be made to delete any previously registered SRV records that contain mixed-case DNS host names. For more information and potential manual cleanup procedures, see the link below.\n\nIf disabled, domain controllers will use their configured DNS host name as-is when registering domain controller SRV records.\n\nIf not configured, domain controllers will default to using their local configuration.\n\nThe default local configuration is enabled.\n\nA reboot is not required for changes to this setting to take effect.\n\nMore information is available at https://aka.ms/lowercasehostnamesrvrecord",
     "KeyPath": [
@@ -26936,7 +26936,7 @@
       "HKLM\\SOFTWARE\\Policies\\Microsoft\\PeerDist\\Retrieval"
     ],
     "Elements": [
-      { "Type": "Decimal", "ValueName": "SegmentTTL", "MinValue": "0", "MaxValue": null }
+      { "Type": "Decimal", "ValueName": "SegmentTTL", "MinValue": "0", "MaxValue": "9999" }
     ]
   },
   {
@@ -30476,7 +30476,7 @@
     ],
     "ValueName": "RebootTimeinSeconds_state",
     "Elements": [
-      { "Type": "Decimal", "ValueName": "RebootTimeinSeconds", "MinValue": "0", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "RebootTimeinSeconds", "MinValue": "0", "MaxValue": "9999" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -30496,7 +30496,7 @@
     ],
     "ValueName": "RebootTimeinSeconds_state",
     "Elements": [
-      { "Type": "Decimal", "ValueName": "RebootTimeinSeconds", "MinValue": "0", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "RebootTimeinSeconds", "MinValue": "0", "MaxValue": "9999" },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -31216,7 +31216,7 @@
       "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\Rpc"
     ],
     "Elements": [
-      { "Type": "Decimal", "ValueName": "MinimumConnectionTimeout", "MinValue": "90", "MaxValue": null, "Required": true }
+      { "Type": "Decimal", "ValueName": "MinimumConnectionTimeout", "MinValue": "90", "MaxValue": "9999", "Required": true }
     ]
   },
   {
@@ -31294,7 +31294,7 @@
     "PolicyName": "SamrChangeUserPasswordApiPolicy",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.SAM",
-    "Supported": "Windows10 - At least Microsoft Windows 10 or later",
+    "Supported": "Windows10",
     "DisplayName": "Configure SAM change password RPC methods policy",
     "ExplainText": "This policy enables an administrator to configure the remote usage of change user password RPC methods in security account manager(SAM).\n\nWhen the policy is enabled, following options are supported:\n\nBlock all change password RPC methods: block remote usage of all the security account manager(SAM) change password RPC methods.\n\nAllow strong encryption change password RPC method: allow remote use of the change password RPC method which uses strong encryption and blocks remote use of weak encryption methods.\n\nAllow all change password RPC methods: allows remote usage of all the change password RPC methods irrespetive of the encryption.\n\nDefault policy: 1. Domain member computers - block all change password RPC methods.\n2. Domain controllers - allow strong encryption change password RPC method.\n\nNote: If the policy is disabled or not configured, the machine will use the default policy.",
     "KeyPath": [
@@ -40832,7 +40832,7 @@
     "PolicyName": "DisableThumbsDBOnNetworkFolders",
     "Class": "User",
     "NameSpace": "Microsoft.Policies.Thumbnails",
-    "Supported": "MicrosoftWindowsVista_SP1",
+    "Supported": "MicrosoftWindowsVista_SP1 - Windows Vista Service Pack 1",
     "DisplayName": "Turn off the caching of thumbnails in hidden thumbs.db files",
     "ExplainText": "Turns off the caching of thumbnails in hidden thumbs.db files.\n\nThis policy setting allows you to configure File Explorer to cache thumbnails of items residing in network folders in hidden thumbs.db files.\n\nIf you enable this policy setting, File Explorer does not create, read from, or write to thumbs.db files.\n\nIf you disable or do not configure this policy setting, File Explorer creates, reads from, and writes to thumbs.db files.",
     "KeyPath": [
@@ -45321,7 +45321,7 @@
       { "Type": "Decimal", "ValueName": "MaxProfileSize", "MinValue": "300", "MaxValue": "30000000", "Required": true },
       { "Type": "Boolean", "ValueName": "IncludeRegInProQuota", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
       { "Type": "Boolean", "ValueName": "WarnUser", "TrueType": "Decimal", "TrueValue": "1", "FalseType": "Delete" },
-      { "Type": "Decimal", "ValueName": "WarnUserTimeout", "MinValue": "0", "MaxValue": null, "Required": true }
+      { "Type": "Decimal", "ValueName": "WarnUserTimeout", "MinValue": "0", "MaxValue": "9999", "Required": true }
     ]
   },
   {
@@ -45880,7 +45880,7 @@
     ],
     "Elements": [
       { "Type": "Enum", "ValueName": "RecoveryKeyMessageSource", "Items": [
-          { "DisplayName": "PrebootRecoveryInfoEmpty", "ValueType": "Decimal", "Data": "0" },
+          { "DisplayName": "", "ValueType": "Decimal", "Data": "0" },
           { "DisplayName": "Use default recovery message and URL", "ValueType": "Decimal", "Data": "1" },
           { "DisplayName": "Use custom recovery message", "ValueType": "Decimal", "Data": "2" },
           { "DisplayName": "Use custom recovery URL", "ValueType": "Decimal", "Data": "3" }
@@ -46794,25 +46794,25 @@
       "HKLM\\Software\\Policies\\Microsoft\\W32Time\\Config"
     ],
     "Elements": [
-      { "Type": "Decimal", "ValueName": "FrequencyCorrectRate", "MinValue": "1", "MaxValue": null },
-      { "Type": "Decimal", "ValueName": "HoldPeriod", "MinValue": "1", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "FrequencyCorrectRate", "MinValue": "1", "MaxValue": "9999" },
+      { "Type": "Decimal", "ValueName": "HoldPeriod", "MinValue": "1", "MaxValue": "9999" },
       { "Type": "Decimal", "ValueName": "LargePhaseOffset", "MinValue": "0", "MaxValue": "4294967295" },
-      { "Type": "Decimal", "ValueName": "MaxAllowedPhaseOffset", "MinValue": "0", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "MaxAllowedPhaseOffset", "MinValue": "0", "MaxValue": "9999" },
       { "Type": "Decimal", "ValueName": "MaxNegPhaseCorrection", "MinValue": "0", "MaxValue": "4294967295" },
       { "Type": "Decimal", "ValueName": "MaxPosPhaseCorrection", "MinValue": "0", "MaxValue": "4294967295" },
-      { "Type": "Decimal", "ValueName": "PhaseCorrectRate", "MinValue": "1", "MaxValue": null },
-      { "Type": "Decimal", "ValueName": "PollAdjustFactor", "MinValue": "1", "MaxValue": null },
-      { "Type": "Decimal", "ValueName": "SpikeWatchPeriod", "MinValue": "1", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "PhaseCorrectRate", "MinValue": "1", "MaxValue": "9999" },
+      { "Type": "Decimal", "ValueName": "PollAdjustFactor", "MinValue": "1", "MaxValue": "9999" },
+      { "Type": "Decimal", "ValueName": "SpikeWatchPeriod", "MinValue": "1", "MaxValue": "9999" },
       { "Type": "Decimal", "ValueName": "UpdateInterval", "MinValue": "1", "MaxValue": "4294967295" },
       { "Type": "Decimal", "ValueName": "AnnounceFlags", "MinValue": "0", "MaxValue": "16" },
       { "Type": "Decimal", "ValueName": "EventLogFlags", "MinValue": "0", "MaxValue": "3" },
       { "Type": "Decimal", "ValueName": "LocalClockDispersion", "MinValue": "0", "MaxValue": "16" },
-      { "Type": "Decimal", "ValueName": "MaxPollInterval", "MinValue": "0", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "MaxPollInterval", "MinValue": "0", "MaxValue": "9999" },
       { "Type": "Decimal", "ValueName": "MinPollInterval", "MinValue": "0", "MaxValue": "15" },
       { "Type": "Decimal", "ValueName": "ClockHoldoverPeriod", "MinValue": "1024", "MaxValue": "260000" },
       { "Type": "Decimal", "ValueName": "RequireSecureTimeSyncRequests", "MinValue": "0", "MaxValue": "1" },
       { "Type": "Decimal", "ValueName": "UtilizeSslTimeData", "MinValue": "0", "MaxValue": "1" },
-      { "Type": "Decimal", "ValueName": "ClockAdjustmentAuditLimit", "MinValue": "128", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "ClockAdjustmentAuditLimit", "MinValue": "128", "MaxValue": "9999" },
       { "Type": "Decimal", "ValueName": "ChainEntryTimeout", "MinValue": "2", "MaxValue": "16" },
       { "Type": "Decimal", "ValueName": "ChainMaxEntries", "MinValue": "128", "MaxValue": "1024" },
       { "Type": "Decimal", "ValueName": "ChainMaxHostEntries", "MinValue": "1", "MaxValue": "4" },
@@ -46848,8 +46848,8 @@
         ]
       },
       { "Type": "Decimal", "ValueName": "CrossSiteSyncFlags", "MinValue": "0", "MaxValue": "2" },
-      { "Type": "Decimal", "ValueName": "ResolvePeerBackoffMinutes", "MinValue": "0", "MaxValue": null },
-      { "Type": "Decimal", "ValueName": "ResolvePeerBackoffMaxTimes", "MinValue": "0", "MaxValue": null },
+      { "Type": "Decimal", "ValueName": "ResolvePeerBackoffMinutes", "MinValue": "0", "MaxValue": "9999" },
+      { "Type": "Decimal", "ValueName": "ResolvePeerBackoffMaxTimes", "MinValue": "0", "MaxValue": "9999" },
       { "Type": "Decimal", "ValueName": "SpecialPollInterval", "MinValue": "0", "MaxValue": "131072" },
       { "Type": "Decimal", "ValueName": "EventLogFlags", "MinValue": "0", "MaxValue": "3" }
     ]
@@ -47006,7 +47006,7 @@
     ],
     "ValueName": "DataRetentionBySizeEnabled",
     "Elements": [
-      { "Type": "Decimal", "ValueName": "DirSizeLimit", "MinValue": "0", "MaxValue": null, "Required": true },
+      { "Type": "Decimal", "ValueName": "DirSizeLimit", "MinValue": "0", "MaxValue": "9999", "Required": true },
       { "Type": "EnabledValue", "ValueType": "Decimal", "Data": "1" },
       { "Type": "DisabledValue", "ValueType": "Decimal", "Data": "0" }
     ]
@@ -51241,7 +51241,7 @@
       "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer"
     ],
     "Elements": [
-      { "Type": "Decimal", "ValueName": "MaxRecentDocs", "MinValue": "0", "MaxValue": null, "Required": true }
+      { "Type": "Decimal", "ValueName": "MaxRecentDocs", "MinValue": "0", "MaxValue": "9999", "Required": true }
     ]
   },
   {
@@ -55980,7 +55980,7 @@
       "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Policies\\System"
     ],
     "Elements": [
-      { "Type": "Decimal", "ValueName": "ShutdownSessionTimeout", "MinValue": "0", "MaxValue": null }
+      { "Type": "Decimal", "ValueName": "ShutdownSessionTimeout", "MinValue": "0", "MaxValue": "9999" }
     ]
   },
   {

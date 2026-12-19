@@ -40,7 +40,7 @@ INTERNET_BROWSER_WIN10RS3RELEASE - Microsoft Edge on Windows 10, Version 1709 or
 INTERNET_BROWSER_WIN10V1511 - Microsoft Edge on Windows 10, Version 1511 or later
 INTERNET_BROWSER_WIN10V1607 - Microsoft Edge on Windows 10, Version 1607 or later
 INTERNET_BROWSER_WIN10V1703 - Microsoft Edge on Windows 10, Version 1703 or later
-MicrosoftWindowsVista_SP1
+MicrosoftWindowsVista_SP1 - Windows Vista Service Pack 1
 MSI15 - Microsoft Windows XP or Windows 2000 with Windows Installer v2.0
 MSI30 - Windows Installer v3.0
 MSI40 - Windows Installer v4.0
@@ -107,7 +107,8 @@ Windows_6_3_NOARM - At least Windows Server 2012 R2 or Windows 8.1
 Windows_6_3_Update2 - At least Windows 8.1 Update 2
 Windows_6_3only - Windows Server 2012 R2, Windows 8.1 or Windows RT 8.1 only
 Windows_6_3To2k - Windows Server 2012 R2, Windows 8.1, Windows RT 8.1, Windows Server 2008, Windows Server 2003, Windows 7, Windows Vista, Windows XP, and Windows 2000
-Windows_6_3ToVista - Windows Server 2012 R2, Windows 8.1, Windows Server 2012, Windows 8, Windows Server 2008, Windows 7, and Windows Vista
+Windows_6_3ToVista - Windows 8.1, Windows 8, Windows 7, and Windows Vista only (Windows.admx)
+Windows_6_3ToVista - Windows Server 2012 R2, Windows 8.1, Windows Server 2012, Windows 8, Windows Server 2008, Windows 7, and Windows Vista (VolumeEncryption.admx)
 Windows_6_3ToXPSP1_Or_Win2kSP3 - Windows Server 2012 R2, Windows 8.1, Windows RT 8.1, Windows Server 2008, Windows Server 2003, Windows 7, Windows Vista, Windows XP Professional Service Pack 1 and Windows 2000 Service Pack 3
 Windows_Server_2022_Windows_11_0 - At least Windows Server 2022, Windows 11
 Windows_Server_2025_Windows_11_0 - At least Windows Server 2025, Windows 11

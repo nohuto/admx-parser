@@ -19842,7 +19842,7 @@
   - Type: Decimal
     ValueName: MinFreeDiskSpace
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: QueuePesterInterval
     MinValue: '0'
@@ -20023,8 +20023,8 @@
   PolicyName: WerDefaultConsent_1
   Class: User
   NameSpace: Microsoft.Policies.WindowsErrorReporting
-  Supported: Windows_6_3ToVista - Windows Server 2012 R2, Windows 8.1, Windows Server
-    2012, Windows 8, Windows Server 2008, Windows 7, and Windows Vista
+  Supported: Windows_6_3ToVista - Windows 8.1, Windows 8, Windows 7, and Windows Vista
+    only
   DisplayName: Configure Default consent
   ExplainText: 'This policy setting determines the default consent behavior of Windows
     Error Reporting.
@@ -20080,8 +20080,8 @@
   PolicyName: WerDefaultConsent_2
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsErrorReporting
-  Supported: Windows_6_3ToVista - Windows Server 2012 R2, Windows 8.1, Windows Server
-    2012, Windows 8, Windows Server 2008, Windows 7, and Windows Vista
+  Supported: Windows_6_3ToVista - Windows 8.1, Windows 8, Windows 7, and Windows Vista
+    only
   DisplayName: Configure Default consent
   ExplainText: 'This policy setting determines the default consent behavior of Windows
     Error Reporting.
@@ -20193,7 +20193,7 @@
   - Type: Decimal
     ValueName: MaxForwardingRate
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
 - File: EventLog.admx
   CategoryName: EventLog_Application
   CategoryKey: EventLog:EventLog_Application
@@ -48781,7 +48781,7 @@
   PolicyName: Netlogon_BlockNetbiosDiscovery
   Class: Machine
   NameSpace: Microsoft.Policies.NetLogon
-  Supported: Windows10 - At least Microsoft Windows 10 or later
+  Supported: Windows10
   DisplayName: Block NetBIOS-based discovery for domain controller location
   ExplainText: 'This policy setting allows you to control whether domain controller
     (DC) location algorithm uses NetBIOS_based discovery for domain controller location.
@@ -48902,7 +48902,7 @@
   PolicyName: Netlogon_DnsSrvRecordUseLowerCaseHostNames
   Class: Machine
   NameSpace: Microsoft.Policies.NetLogon
-  Supported: WindowsServer2008 - At least Windows Server 2008
+  Supported: WindowsServer2008
   DisplayName: Use lowercase DNS host names when registering domain controller SRV
     records
   ExplainText: 'This policy setting configures whether the domain controllers to which
@@ -54936,7 +54936,7 @@
   - Type: Decimal
     ValueName: SegmentTTL
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
 - File: PenTraining.admx
   CategoryName: PenTraining
   CategoryKey: PenTraining:PenTraining
@@ -61887,7 +61887,7 @@
   - Type: Decimal
     ValueName: RebootTimeinSeconds
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -61924,7 +61924,7 @@
   - Type: Decimal
     ValueName: RebootTimeinSeconds
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -63115,7 +63115,7 @@
   - Type: Decimal
     ValueName: MinimumConnectionTimeout
     MinValue: '90'
-    MaxValue: null
+    MaxValue: '9999'
     Required: true
 - File: RPC.admx
   CategoryName: Rpc
@@ -63337,7 +63337,7 @@
   PolicyName: SamrChangeUserPasswordApiPolicy
   Class: Machine
   NameSpace: Microsoft.Policies.SAM
-  Supported: Windows10 - At least Microsoft Windows 10 or later
+  Supported: Windows10
   DisplayName: Configure SAM change password RPC methods policy
   ExplainText: 'This policy enables an administrator to configure the remote usage
     of change user password RPC methods in security account manager(SAM).
@@ -81367,7 +81367,7 @@
   PolicyName: DisableThumbsDBOnNetworkFolders
   Class: User
   NameSpace: Microsoft.Policies.Thumbnails
-  Supported: MicrosoftWindowsVista_SP1
+  Supported: MicrosoftWindowsVista_SP1 - Windows Vista Service Pack 1
   DisplayName: Turn off the caching of thumbnails in hidden thumbs.db files
   ExplainText: 'Turns off the caching of thumbnails in hidden thumbs.db files.
 
@@ -88570,7 +88570,7 @@
   - Type: Decimal
     ValueName: WarnUserTimeout
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
     Required: true
 - File: UserProfiles.admx
   CategoryName: UserProfiles
@@ -89882,7 +89882,7 @@
   - Type: Enum
     ValueName: RecoveryKeyMessageSource
     Items:
-    - DisplayName: PrebootRecoveryInfoEmpty
+    - DisplayName: ''
       ValueType: Decimal
       Data: '0'
     - DisplayName: Use default recovery message and URL
@@ -92715,11 +92715,11 @@
   - Type: Decimal
     ValueName: FrequencyCorrectRate
     MinValue: '1'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: HoldPeriod
     MinValue: '1'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: LargePhaseOffset
     MinValue: '0'
@@ -92727,7 +92727,7 @@
   - Type: Decimal
     ValueName: MaxAllowedPhaseOffset
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: MaxNegPhaseCorrection
     MinValue: '0'
@@ -92739,15 +92739,15 @@
   - Type: Decimal
     ValueName: PhaseCorrectRate
     MinValue: '1'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: PollAdjustFactor
     MinValue: '1'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: SpikeWatchPeriod
     MinValue: '1'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: UpdateInterval
     MinValue: '1'
@@ -92767,7 +92767,7 @@
   - Type: Decimal
     ValueName: MaxPollInterval
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: MinPollInterval
     MinValue: '0'
@@ -92787,7 +92787,7 @@
   - Type: Decimal
     ValueName: ClockAdjustmentAuditLimit
     MinValue: '128'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: ChainEntryTimeout
     MinValue: '2'
@@ -92923,11 +92923,11 @@
   - Type: Decimal
     ValueName: ResolvePeerBackoffMinutes
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: ResolvePeerBackoffMaxTimes
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
   - Type: Decimal
     ValueName: SpecialPollInterval
     MinValue: '0'
@@ -93261,7 +93261,7 @@
   - Type: Decimal
     ValueName: DirSizeLimit
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
     Required: true
   - Type: EnabledValue
     ValueType: Decimal
@@ -100541,7 +100541,7 @@
   - Type: Decimal
     ValueName: MaxRecentDocs
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
     Required: true
 - File: WindowsExplorer.admx
   CategoryName: WindowsExplorer
@@ -110644,7 +110644,7 @@
   - Type: Decimal
     ValueName: ShutdownSessionTimeout
     MinValue: '0'
-    MaxValue: null
+    MaxValue: '9999'
 - File: WinInit.admx
   CategoryName: ShutdownOptions
   CategoryKey: WinInit:ShutdownOptions
