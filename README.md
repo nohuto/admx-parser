@@ -22,7 +22,7 @@ This small parser was inspired by the [WindowsAdmxParser](https://github.com/inn
 ## Usage
 
 ```powershell
-python admx-parser.py [FLAGS]
+python src/admx_parser.py [FLAGS]
 ```
 
 ### CLI Flags
@@ -38,28 +38,29 @@ python admx-parser.py [FLAGS]
 | `--include-obsolete` | Include policies explicitly marked deprecated, obsolete or unsupported in the English explanation | Off |
 | `--format {json,yaml}` | Output format | `json` |
 | `--compress` | Minified JSON (ignored for YAML) | Pretty |
-| `--output PATH` | Custom destination file | `policies.json`/`policies.yaml` (in current dir) |
-| `--categories-output PATH` | Custom destination for category metadata JSON (I use it for my website/app, if not trying to create a GUI using policies.json then this has no actual use) | `policyCategories.json` next to output |
+| `--output PATH` | Destination file | `policies.json`/`policies.yaml` (in current dir) |
+| `--categories-output PATH` | Destination for category metadata JSON (I use it for my website/app, if not trying to create a GUI using policies.json then this has no actual use) | `policyCategories.json` next to output |
+| `--supported-output PATH` | Destination for the meanings of all `Supported` IDs in the templates, filters and `--ignore` don't apply | - |
 | `-h, --help` | Shows flags from above | - |
 
 ### Examples
 
 ```powershell
 # Default (pretty JSON)
-python admx-parser.py
+python src/admx_parser.py
 
 # YAML output, ignore inetres and WindowsUpdate ADMX files
-python admx-parser.py --format yaml --ignore inetres --ignore WindowsUpdate
+python src/admx_parser.py --format yaml --ignore inetres --ignore WindowsUpdate
 
 # Machine only policies under the Edge category, compressed JSON
-python admx-parser.py --class Machine --category Edge --compress
+python src/admx_parser.py --class Machine --category Edge --compress
 
 # All policies + category JSON
-python admx-parser.py --include-obsolete --output assets/policies.json --categories-output assets/policyCategories.json
+python src/admx_parser.py --include-obsolete --output assets/policies.json --categories-output assets/policyCategories.json
 
 # W11 26H2 templates example
-python admx-parser.py -d W11-26H2-PolicyDefinitions -l en-US --include-obsolete --ignore inetres --ignore GroupPolicyPreferencesLogging --output assets/policies.json --categories-output assets/policyCategories.json
-python admx-parser.py -d W11-26H2-PolicyDefinitions -l en-US --include-obsolete --ignore inetres --ignore GroupPolicyPreferencesLogging --format yaml --output assets/policies.yaml
+python src/admx_parser.py -d W11-26H2-PolicyDefinitions -l en-US --include-obsolete --ignore inetres --ignore GroupPolicyPreferencesLogging --output assets/policies.json --categories-output assets/policyCategories.json --supported-output assets/supported.txt
+python src/admx_parser.py -d W11-26H2-PolicyDefinitions -l en-US --include-obsolete --ignore inetres --ignore GroupPolicyPreferencesLogging --format yaml --output assets/policies.yaml
 ```
 
 ## Output Structure

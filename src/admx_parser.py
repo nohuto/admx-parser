@@ -12,6 +12,7 @@ import os
 import re
 import sys
 from collections import Counter
+from itertools import combinations
 from pathlib import Path
 from typing import Any, Iterable, Match, Sequence
 from xml.etree import ElementTree as et
@@ -137,6 +138,11 @@ def build_argument_parser() -> argparse.ArgumentParser:
         help='Optional path to save category metadata JSON',
     )
     parser.add_argument(
+        '--supported-output',
+        type=Path,
+        help='Optional path to save the meanings of all Supported IDs (ignores filters)',
+    )
+    parser.add_argument(
         '--compress',
         action='store_true',
         help='Minified JSON output (ignored when --format yaml)',
@@ -178,6 +184,7 @@ class AdmxParser:
         self._file_prefixes: dict[str, dict[str, str]] = {}
         self._categories: dict[str, dict[str, object]] = {}
         self._category_refs: set[tuple[str, str]] = set()
+        self._supported_refs: set[tuple[str, str]] = set()
         self._files: list[tuple[Path, et.Element]] = []
         self._definition_index_built = False
         self.class_filter = {c.lower() for c in (class_filter or [])}
@@ -237,6 +244,28 @@ class AdmxParser:
             'categoryCount': len(categories),
             'categories': categories,
         }
+
+    def parse_supported(self) -> list[str]:
+        self._ensure_definition_index()
+        meanings: dict[str, dict[str, str]] = {}
+        for owner, ref in sorted(self._supported_refs):
+            code = self._strip_supported_prefix(ref)
+            if not code:
+                continue
+            values = meanings.setdefault(code, {})
+            # some descriptions end with a zero width space
+            value = self._format_supported(ref, owner).replace('\u200b', '')
+            if value != code:
+                prefix = ref.strip().rpartition(':')[0]
+                source = self._reference_owner(prefix, owner)
+                values.setdefault(value, f'{source}.admx')
+        lines: list[str] = []
+        for code, values in meanings.items():
+            if len(values) > 1:
+                lines.extend(f'{v} ({source})' for v, source in values.items())
+            else:
+                lines.extend(values or [code])
+        return sorted(lines, key=lambda x: x.casefold().replace('_', ' '))
 
     def _attach_category_paths(
         self, categories: dict[str, dict[str, object]]
@@ -303,6 +332,8 @@ class AdmxParser:
             prefixes[node.get('prefix', '')] = target
         self._file_prefixes[owner] = prefixes
         self._collect_supported_definitions(root, owner)
+        for node in root.findall('policies/policy/supportedOn'):
+            self._supported_refs.add((owner, node.get('ref', '')))
 
         for category in root.findall('categories/category'):
             name = self._strip_prefix(category.get('name', '')).strip()
@@ -656,7 +687,11 @@ class AdmxParser:
         supported_node = policy.find('supportedOn')
         if supported_node is None:
             return ''
-        ref = supported_node.get('ref', '')
+        return self._format_supported(
+            supported_node.get('ref', ''), admx_base_name
+        )
+
+    def _format_supported(self, ref: str, admx_base_name: str) -> str:
         code = self._strip_supported_prefix(ref)
         description = self._lookup_supported_description(ref, admx_base_name)
         if code and description:
@@ -821,27 +856,25 @@ def _output_path(path: Path) -> Path:
     return path.resolve()
 
 
-def _write_exports(
-    policies_path: Path, policies: str, categories_path: Path, categories: str
-) -> None:
-    first, second = _output_path(policies_path), _output_path(categories_path)
-    if (
-        first == second
-        or first in second.parents
-        or second in first.parents
-        or (first.exists() and second.exists() and first.samefile(second))
-    ):
-        raise ValueError('Policy and category outputs must be distinct files')
-    for path in (first, second):
+def _write_exports(exports: list[tuple[Path, str]]) -> None:
+    outputs = [(_output_path(path), text) for path, text in exports]
+    for (first, _), (second, _) in combinations(outputs, 2):
+        if (
+            first == second
+            or first in second.parents
+            or second in first.parents
+            or (first.exists() and second.exists() and first.samefile(second))
+        ):
+            raise ValueError('Outputs must be distinct files')
+    for path, _ in outputs:
         if path.exists() and not path.is_file():
             raise ValueError(f'Output is not a regular file: {path}')
-    for path in (first, second):
+    for path, _ in outputs:
         path.parent.mkdir(parents=True, exist_ok=True)
 
-    # siblings, not tempfile: its private permissions would stick to the exports
     staged = []
     try:
-        for path, text in ((first, policies), (second, categories)):
+        for path, text in outputs:
             temp = path.with_name(f'{path.name}.{os.getpid()}.tmp')
             with temp.open('x', encoding='utf-8') as file:
                 staged.append((temp, path))
@@ -892,13 +925,15 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
     else:
         serialized = _serialize_json(policies, pretty=pretty)
+    exports = [
+        (output_path, serialized),
+        (categories_output_path, _serialize_json(categories, pretty=pretty)),
+    ]
+    if args.supported_output:
+        supported = admx_parser.parse_supported()
+        exports.append((args.supported_output, '\n'.join([*supported, ''])))
     try:
-        _write_exports(
-            output_path,
-            serialized,
-            categories_output_path,
-            _serialize_json(categories, pretty=pretty),
-        )
+        _write_exports(exports)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))
 
@@ -906,6 +941,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     print(
         f'Wrote {categories["categoryCount"]} categories to {categories_output_path}'
     )
+    if args.supported_output:
+        print(
+            f'Wrote {len(supported)} supported IDs to {args.supported_output}'
+        )
     print_summary(policies)
 
     return 0
