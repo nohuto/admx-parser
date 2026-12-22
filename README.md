@@ -31,7 +31,7 @@ python admx-parser.py [FLAGS]
 | --- | --- | --- |
 | `-d, --definitions PATH` | PolicyDefinitions directory | `C:\Windows\PolicyDefinitions` |
 | `-l, --language LANG` | Look up strings in the listed folders in order (repeatable) | Sorted folders, then `en-US` |
-| `-i, --ignore NAME` | Skip policies from a file by name with or without `.admx` (repeatable) s| None |
+| `-i, --ignore NAME` | Skip policies from a file by name with or without `.admx` (repeatable) | None |
 | `--class {Machine,User,Both}` | Match an exact ADMX class (repeatable), include `Both` explicitly when needed | All |
 | `--category TEXT` | Filter by internal category name substring | None |
 | `--policy TEXT` | Filter by policy/display name substring | None |
@@ -57,9 +57,9 @@ python admx-parser.py --class Machine --category Edge --compress
 # All policies + category JSON
 python admx-parser.py --include-obsolete --output assets/policies.json --categories-output assets/policyCategories.json
 
-# W11 25H2 V3.0 templates example
-python admx-parser.py -d W11-25H2-V3-PolicyDefinitions -l en-US --include-obsolete --ignore inetres --ignore GroupPolicyPreferencesLogging --output assets/policies.json --categories-output assets/policyCategories.json
-python admx-parser.py -d W11-25H2-V3-PolicyDefinitions -l en-US --include-obsolete --ignore inetres --ignore GroupPolicyPreferencesLogging --format yaml --output assets/policies.yaml
+# W11 26H2 templates example
+python admx-parser.py -d W11-26H2-PolicyDefinitions -l en-US --include-obsolete --ignore inetres --ignore GroupPolicyPreferencesLogging --output assets/policies.json --categories-output assets/policyCategories.json
+python admx-parser.py -d W11-26H2-PolicyDefinitions -l en-US --include-obsolete --ignore inetres --ignore GroupPolicyPreferencesLogging --format yaml --output assets/policies.yaml
 ```
 
 ## Output Structure
@@ -102,10 +102,11 @@ python admx-parser.py -d W11-25H2-V3-PolicyDefinitions -l en-US --include-obsole
   NameSpace: Microsoft.Policies.AppPrivacy
   Supported: Windows_10_0 - At least Windows Server 2016, Windows 10
   DisplayName: Let Windows apps access account information
-  ExplainText: |-
-    This policy setting specifies whether Windows apps can access account information.
+  ExplainText: 'This policy setting specifies whether Windows apps can access account
+    information.
 
-    If you enable this policy setting, Windows apps can access account information.
+
+    If you enable this policy setting, Windows apps can access account information.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\AppPrivacy
   Elements:

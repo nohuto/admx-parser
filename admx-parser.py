@@ -2,29 +2,18 @@
 # https://github.com/nohuto
 # https://discord.gg/E2ybG4j9jU
 
+from __future__ import annotations
+
 import argparse
 import io
 import json
 import logging
 import os
 import re
-import shutil
 import sys
 from collections import Counter
 from pathlib import Path
-from tempfile import TemporaryDirectory, mkdtemp
-from typing import (
-    Any,
-    Dict,
-    Iterable,
-    List,
-    Match,
-    Optional,
-    Sequence,
-    Set,
-    Tuple,
-    cast,
-)
+from typing import Any, Iterable, Match, Sequence
 from xml.etree import ElementTree as et
 
 try:
@@ -43,15 +32,6 @@ OBSOLETE_POLICY = re.compile(
     r'|\A\s*(?:deprecated|obsolete|unsupported)\.?\s*\Z',
     re.IGNORECASE | re.MULTILINE,
 )
-UNICODE_ENCODING_PATTERN = re.compile(
-    rb"encoding\s*=\s*(?P<quote>['\"])unicode(?P=quote)", re.IGNORECASE
-)
-UNICODE_ENCODING_TEXT_PATTERN = re.compile(
-    r"encoding\s*=\s*(?P<quote>['\"])unicode(?P=quote)", re.IGNORECASE
-)
-INLINE_ELEMENTS_PATTERN = re.compile(
-    r'(?P<indent>[ \t]*)"Elements": "(?P<marker>__INLINE_ELEMENTS_\d+__)"(?P<trailing>,?)'
-)
 SMART_DOUBLE_QUOTES = str.maketrans(
     {
         '\u201c': '"',
@@ -60,42 +40,37 @@ SMART_DOUBLE_QUOTES = str.maketrans(
         '\u201f': '"',
     }
 )
+ELEMENT_ATTRIBUTES = {
+    'required': 'Required',
+    'maxLength': 'MaxLength',
+    'maxStrings': 'MaxStrings',
+    'expandable': 'Expandable',
+    'storeAsText': 'StoreAsText',
+    'additive': 'Additive',
+    'explicitValue': 'ExplicitValue',
+    'valuePrefix': 'ValuePrefix',
+    'soft': 'Soft',
+    'clientExtension': 'ClientExtension',
+}
+BOOL_ATTRIBUTES = {
+    'required',
+    'expandable',
+    'storeAsText',
+    'additive',
+    'explicitValue',
+    'soft',
+}
 
 
-def _load_xml_tree(path: Path) -> 'et.ElementTree[Any]':
+def _load_xml(path: Path) -> et.Element:
     try:
-        return et.parse(path)
+        root = et.parse(path).getroot()
     except LookupError:
-        raw = path.read_bytes()
-        fixed = _normalize_unicode_encoding(raw)
-        if fixed is not None:
-            return et.parse(io.BytesIO(fixed))
-        raise
-
-
-def _normalize_unicode_encoding(raw: bytes) -> Optional[bytes]:
-    if UNICODE_ENCODING_PATTERN.search(raw):
-
-        def repl(match: Match[bytes]) -> bytes:
-            quote = match.group('quote')
-            return b'encoding=' + quote + b'utf-16' + quote
-
-        return UNICODE_ENCODING_PATTERN.sub(repl, raw, count=1)
-
-    for encoding in ('utf-16', 'utf-16-le', 'utf-16-be'):
-        try:
-            text = raw.decode(encoding)
-        except UnicodeDecodeError:
-            continue
-        if UNICODE_ENCODING_TEXT_PATTERN.search(text):
-
-            def repl_text(match: Match[str]) -> str:
-                quote = match.group('quote')
-                return f'encoding={quote}utf-16{quote}'
-
-            text = UNICODE_ENCODING_TEXT_PATTERN.sub(repl_text, text, count=1)
-            return text.encode(encoding)
-    return None
+        # UTF-16 templates can declare the invalid encoding "unicode"
+        root = et.parse(path, et.XMLParser(encoding='utf-16')).getroot()
+    for node in root.iter():
+        node.tag = node.tag.rpartition('}')[2]
+    return root
 
 
 def build_argument_parser() -> argparse.ArgumentParser:
@@ -174,12 +149,12 @@ class AdmxParser:
         self,
         *,
         definitions_path: Path,
-        languages: Optional[Sequence[str]] = None,
-        ignored_admx: Optional[Sequence[str]] = None,
+        languages: Sequence[str] | None = None,
+        ignored_admx: Sequence[str] | None = None,
         include_obsolete: bool = False,
-        class_filter: Optional[Sequence[str]] = None,
-        category_filter: Optional[str] = None,
-        policy_filter: Optional[str] = None,
+        class_filter: Sequence[str] | None = None,
+        category_filter: str | None = None,
+        policy_filter: str | None = None,
     ) -> None:
         self.definitions_path = definitions_path.expanduser().resolve()
         if not self.definitions_path.is_dir():
@@ -197,13 +172,13 @@ class AdmxParser:
             if p.is_dir()
         }
         self.languages = self._compute_languages(languages)
-        self._string_cache: Dict[Tuple[str, str], Dict[str, str]] = {}
-        self._supported_text_cache: Dict[Tuple[str, str], str] = {}
-        self._namespace_files: Dict[str, str] = {}
-        self._file_prefixes: Dict[str, Dict[str, str]] = {}
-        self._categories: Dict[str, Dict[str, object]] = {}
-        self._category_refs: Set[Tuple[str, str]] = set()
-        self._files: List[Path] = []
+        self._string_cache: dict[tuple[str, str], dict[str, str]] = {}
+        self._supported_text_cache: dict[tuple[str, str], str] = {}
+        self._namespace_files: dict[str, str] = {}
+        self._file_prefixes: dict[str, dict[str, str]] = {}
+        self._categories: dict[str, dict[str, object]] = {}
+        self._category_refs: set[tuple[str, str]] = set()
+        self._files: list[tuple[Path, et.Element]] = []
         self._definition_index_built = False
         self.class_filter = {c.lower() for c in (class_filter or [])}
         self.category_filter = (
@@ -211,19 +186,19 @@ class AdmxParser:
         )
         self.policy_filter = policy_filter.lower() if policy_filter else None
 
-    def parse(self) -> List[Dict[str, object]]:
+    def parse(self) -> list[dict[str, object]]:
         self._ensure_definition_index()
-        records: List[Dict[str, object]] = []
-        for admx_path in self._files:
+        records: list[dict[str, object]] = []
+        for admx_path, root in self._files:
             start = len(records)
-            records.extend(self._parse_admx(admx_path))
+            records.extend(self._parse_admx(admx_path, root))
             LOG.info('%s: %d policies', admx_path.name, len(records) - start)
         return records
 
-    def parse_categories(self) -> Dict[str, object]:
+    def parse_categories(self) -> dict[str, object]:
         self._ensure_definition_index()
-        categories: Dict[str, Dict[str, object]] = {}
-        ignored: Dict[str, Dict[str, object]] = {}
+        categories: dict[str, dict[str, object]] = {}
+        ignored: dict[str, dict[str, object]] = {}
         for key, definition in self._categories.items():
             owner = key.split(':', 1)[0]
             category = definition.copy()
@@ -233,7 +208,7 @@ class AdmxParser:
             target = ignored if owner.lower() in self.ignore_set else categories
             target[key] = category
 
-        referenced: List[str] = []
+        referenced: list[str] = []
         for owner, ref in sorted(self._category_refs):
             key = self._resolve_category_key(ref, owner)
             referenced.append(key)
@@ -264,13 +239,13 @@ class AdmxParser:
         }
 
     def _attach_category_paths(
-        self, categories: Dict[str, Dict[str, object]]
+        self, categories: dict[str, dict[str, object]]
     ) -> None:
-        resolved: Dict[str, List[Dict[str, str]]] = {}
+        resolved: dict[str, list[dict[str, str]]] = {}
 
         def resolve_path(
-            key: str, stack: Tuple[str, ...] = ()
-        ) -> List[Dict[str, str]]:
+            key: str, stack: tuple[str, ...] = ()
+        ) -> list[dict[str, str]]:
             if key in resolved:
                 return resolved[key]
             category = categories[key]
@@ -295,21 +270,16 @@ class AdmxParser:
         for key, category in categories.items():
             category['path'] = resolve_path(key)
 
-    def _read_admx(self, path: Path) -> Optional[et.Element]:
-        try:
-            return cast(et.Element, _load_xml_tree(path).getroot())
-        except (et.ParseError, LookupError) as exc:
-            LOG.warning('Unable to parse %s: %s', path.name, exc)
-            return None
-
     def _ensure_definition_index(self) -> None:
         if self._definition_index_built:
             return
         for path in sorted(self.definitions_path.glob('*.admx')):
             if not path.is_file():
                 continue
-            root = self._read_admx(path)
-            if root is None:
+            try:
+                root = _load_xml(path)
+            except (et.ParseError, ValueError) as exc:
+                LOG.warning('Unable to parse %s: %s', path.name, exc)
                 continue
             self._index_definitions(root, path)
         for owner, prefixes in self._file_prefixes.items():
@@ -323,24 +293,22 @@ class AdmxParser:
         self._definition_index_built = True
 
     def _index_definitions(self, root: et.Element, path: Path) -> None:
-        namespace = self._extract_namespace(root)
-        q = lambda tag: f'{{{namespace}}}{tag}' if namespace else tag
         owner = path.stem
-        prefixes: Dict[str, str] = {}
-        for node in root.findall(f'{q("policyNamespaces")}/*'):
+        prefixes: dict[str, str] = {}
+        for node in root.findall('policyNamespaces/*'):
             target = node.get('namespace', '')
-            if self._local_name(node.tag) == 'target':
+            if node.tag == 'target':
                 prefixes[''] = target
                 self._namespace_files.setdefault(target, owner)
             prefixes[node.get('prefix', '')] = target
         self._file_prefixes[owner] = prefixes
-        self._collect_supported_definitions(root, q, owner)
+        self._collect_supported_definitions(root, owner)
 
-        for category in root.findall(f'{q("categories")}/{q("category")}'):
+        for category in root.findall('categories/category'):
             name = self._strip_prefix(category.get('name', '')).strip()
             if not name:
                 continue
-            parent = category.find(q('parentCategory'))
+            parent = category.find('parentCategory')
             display = self._resolve_string(
                 category.get('displayName', ''), owner
             )
@@ -357,15 +325,13 @@ class AdmxParser:
 
         if owner.lower() in self.ignore_set:
             return
-        self._files.append(path)
-        for parent in root.findall(
-            f'{q("policies")}/{q("policy")}/{q("parentCategory")}'
-        ):
+        self._files.append((path, root))
+        for parent in root.findall('policies/policy/parentCategory'):
             ref = parent.get('ref')
             if ref:
                 self._category_refs.add((owner, ref))
 
-    def _reference_owner(self, prefix: str, owner: str) -> Optional[str]:
+    def _reference_owner(self, prefix: str, owner: str) -> str | None:
         if not prefix:
             return owner
         namespace = self._file_prefixes[owner].get(prefix)
@@ -378,18 +344,15 @@ class AdmxParser:
             source = '?' + self._file_prefixes[owner].get(prefix, prefix)
         return f'{source}:{name}'
 
-    def _parse_admx(self, admx_path: Path) -> Iterable[Dict[str, object]]:
-        root = self._read_admx(admx_path)
-        if root is None:
-            return
-        namespace = self._extract_namespace(root)
-        q = lambda tag: f'{{{namespace}}}{tag}' if namespace else tag
+    def _parse_admx(
+        self, admx_path: Path, root: et.Element
+    ) -> Iterable[dict[str, object]]:
         target_namespace = self._file_prefixes[admx_path.stem].get('', '')
-        policies_node = root.find(q('policies'))
+        policies_node = root.find('policies')
         if policies_node is None:
             return
 
-        for policy in policies_node.findall(q('policy')):
+        for policy in policies_node.findall('policy'):
             policy_name = policy.get('name', '')
             policy_class = policy.get('class', '')
             if (
@@ -412,7 +375,7 @@ class AdmxParser:
 
             category_name = ''
             category_key = ''
-            parent_category = policy.find(q('parentCategory'))
+            parent_category = policy.find('parentCategory')
             if parent_category is not None:
                 category_name = self._strip_prefix(
                     parent_category.get('ref', '')
@@ -439,11 +402,11 @@ class AdmxParser:
                     continue
             localized = self._resolve_string(explanation, admx_path.stem)
             explain_text = self._clean_multiline_text(localized)
-            supported = self._extract_supported(policy, q, admx_path.stem)
+            supported = self._extract_supported(policy, admx_path.stem)
 
             value_field = policy.get('valueName')
             elements = self._parse_elements(
-                policy, q, admx_path.stem, policy_class
+                policy, admx_path.stem, policy_class
             )
             records = {
                 'File': admx_path.name,
@@ -468,22 +431,19 @@ class AdmxParser:
             yield records
 
     def _collect_supported_definitions(
-        self, root: Any, q, admx_base_name: str
+        self, root: Any, admx_base_name: str
     ) -> None:
-        supported_node = root.find(q('supportedOn'))
+        supported_node = root.find('supportedOn')
         if supported_node is None:
             return
         for definition in supported_node.iter():
             raw_name = definition.get('name', '')
             if not raw_name:
                 continue
-            display_value = definition.get('displayName', '')
-            if not display_value:
-                display_node = definition.find(q('displayName'))
-                if display_node is not None:
-                    display_value = display_node.text or ''
             resolved = self._clean_text(
-                self._resolve_string(display_value, admx_base_name)
+                self._resolve_string(
+                    definition.get('displayName', ''), admx_base_name
+                )
             )
             if resolved:
                 self._supported_text_cache[admx_base_name, raw_name] = resolved
@@ -491,16 +451,15 @@ class AdmxParser:
     def _parse_elements(
         self,
         policy: Any,
-        q,
         admx_base_name: str,
         policy_class: str,
-    ) -> List[Dict[str, object]]:
-        result: List[Dict[str, object]] = []
-        elements_node = policy.find(q('elements'))
+    ) -> list[dict[str, object]]:
+        result: list[dict[str, object]] = []
+        elements_node = policy.find('elements')
         if elements_node is not None:
             for element in elements_node:
-                tag = self._local_name(element.tag)
-                record: Dict[str, object] = {
+                tag = element.tag
+                record: dict[str, object] = {
                     'Type': tag[0].upper() + tag[1:],
                     'ValueName': element.get('valueName'),
                 }
@@ -518,7 +477,7 @@ class AdmxParser:
                         ('False', {'ValueType': 'Delete'}),
                     ):
                         value = self._extract_typed_value(
-                            element.find(q(f'{label.lower()}Value'))
+                            element.find(f'{label.lower()}Value')
                         )
                         if not value:
                             value = default
@@ -526,28 +485,27 @@ class AdmxParser:
                         if 'Data' in value:
                             record[f'{label}Value'] = value['Data']
                         value_list = self._parse_value_list(
-                            element.find(q(f'{label.lower()}List')),
-                            q,
+                            element.find(f'{label.lower()}List'),
                             policy_class,
                         )
                         if value_list:
                             record[f'{label}List'] = value_list
                 elif tag == 'enum':
                     items = []
-                    for item in element.findall(q('item')):
+                    for item in element.findall('item'):
                         display_name = self._clean_text(
                             self._resolve_string(
                                 item.get('displayName', ''), admx_base_name
                             )
                         )
-                        item_record: Dict[str, object] = {
+                        item_record: dict[str, object] = {
                             'DisplayName': display_name
                         }
                         item_record.update(
-                            self._extract_typed_value(item.find(q('value')))
+                            self._extract_typed_value(item.find('value'))
                         )
                         value_list = self._parse_value_list(
-                            item.find(q('valueList')), q, policy_class
+                            item.find('valueList'), policy_class
                         )
                         if value_list:
                             item_record['ValueList'] = value_list
@@ -562,7 +520,7 @@ class AdmxParser:
             ('enabledValue', 'EnabledValue'),
             ('disabledValue', 'DisabledValue'),
         ):
-            value = self._extract_typed_value(policy.find(q(tag_name)))
+            value = self._extract_typed_value(policy.find(tag_name))
             if value:
                 result.append({'Type': label, **value})
 
@@ -571,80 +529,58 @@ class AdmxParser:
             ('disabledList', 'DisabledList'),
         ):
             for item in self._parse_value_list(
-                policy.find(q(tag_name)), q, policy_class
+                policy.find(tag_name), policy_class
             ):
                 result.append({'Type': label, **item})
 
         return result
 
     def _parse_value_list(
-        self, list_node: Optional[Any], q, policy_class: str
-    ) -> List[Dict[str, object]]:
+        self, list_node: Any | None, policy_class: str
+    ) -> list[dict[str, object]]:
         if list_node is None:
             return []
         default_key = list_node.get('defaultKey')
         return [
-            self._parse_value_list_item(item, q, policy_class, default_key)
-            for item in list_node.findall(q('item'))
+            self._parse_value_list_item(item, policy_class, default_key)
+            for item in list_node.findall('item')
         ]
 
     def _parse_value_list_item(
-        self, item: Any, q, policy_class: str, default_key: Optional[str]
-    ) -> Dict[str, object]:
-        record: Dict[str, object] = {
+        self, item: Any, policy_class: str, default_key: str | None
+    ) -> dict[str, object]:
+        record: dict[str, object] = {
             'ValueName': item.get('valueName'),
         }
         key = item.get('key') or default_key
         if key:
             record['KeyPath'] = self._build_key_paths(policy_class, key)
-        record.update(self._extract_typed_value(item.find(q('value'))))
+        record.update(self._extract_typed_value(item.find('value')))
         return record
 
     def _add_element_metadata(
         self,
-        record: Dict[str, object],
+        record: dict[str, object],
         element: Any,
         policy_class: str,
     ) -> None:
-        attr_map = {
-            'required': 'Required',
-            'maxLength': 'MaxLength',
-            'maxStrings': 'MaxStrings',
-            'expandable': 'Expandable',
-            'storeAsText': 'StoreAsText',
-            'additive': 'Additive',
-            'explicitValue': 'ExplicitValue',
-            'valuePrefix': 'ValuePrefix',
-            'soft': 'Soft',
-            'clientExtension': 'ClientExtension',
-        }
-        bool_fields = {
-            'required',
-            'expandable',
-            'storeAsText',
-            'additive',
-            'explicitValue',
-            'soft',
-        }
-        for source, target in attr_map.items():
-            if source not in element.attrib:
-                continue
+        for source, target in ELEMENT_ATTRIBUTES.items():
             value = element.get(source)
             if value is None:
                 continue
             record[target] = (
-                self._parse_bool(value) if source in bool_fields else value
+                self._parse_bool(value) if source in BOOL_ATTRIBUTES else value
             )
 
         key = element.get('key')
         if key:
             record['KeyPath'] = self._build_key_paths(policy_class, key)
 
-    def _extract_typed_value(self, node: Optional[Any]) -> Dict[str, str]:
+    def _extract_typed_value(self, node: Any | None) -> dict[str, str]:
         if node is None:
             return {}
         for child in node:
-            tag = self._local_name(child.tag)
+            tag = child.tag
             if tag in ('decimal', 'longDecimal'):
                 return {
                     'ValueType': 'LongDecimal'
@@ -677,8 +613,8 @@ class AdmxParser:
         self,
         admx_base_name: str,
         string_id: str,
-        languages: Optional[Sequence[str]] = None,
-    ) -> Optional[str]:
+        languages: Sequence[str] | None = None,
+    ) -> str | None:
         for language in languages or self.languages:
             cache_key = (admx_base_name.lower(), language.lower())
             table = self._string_cache.get(cache_key)
@@ -691,7 +627,7 @@ class AdmxParser:
 
     def _load_adml_strings(
         self, admx_base_name: str, language: str
-    ) -> Dict[str, str]:
+    ) -> dict[str, str]:
         directory = self._language_dirs.get(language.casefold())
         if directory is None:
             return {}
@@ -699,21 +635,15 @@ class AdmxParser:
         if not adml_path.exists():
             return {}
         try:
-            tree = _load_xml_tree(adml_path)
-        except et.ParseError as exc:
-            LOG.warning(f'Unable to parse ADML {adml_path.name}: {exc}')
+            root = _load_xml(adml_path)
+        except (et.ParseError, ValueError) as exc:
+            LOG.warning('Unable to parse ADML %s: %s', adml_path.name, exc)
             return {}
-        except LookupError as exc:
-            LOG.warning(f'Unsupported ADML encoding in {adml_path.name}: {exc}')
-            return {}
-        root = cast(et.Element, tree.getroot())
-        namespace = self._extract_namespace(root)
-        q = lambda tag: f'{{{namespace}}}{tag}' if namespace else tag
-        string_table = root.find(f'.//{q("stringTable")}')
+        string_table = root.find('.//stringTable')
         if string_table is None:
             return {}
-        table: Dict[str, str] = {}
-        for node in string_table.findall(q('string')):
+        table: dict[str, str] = {}
+        for node in string_table.findall('string'):
             string_id = node.get('id')
             if not string_id:
                 continue
@@ -722,8 +652,8 @@ class AdmxParser:
             ).strip()
         return table
 
-    def _extract_supported(self, policy: Any, q, admx_base_name: str) -> str:
-        supported_node = policy.find(q('supportedOn'))
+    def _extract_supported(self, policy: Any, admx_base_name: str) -> str:
+        supported_node = policy.find('supportedOn')
         if supported_node is None:
             return ''
         ref = supported_node.get('ref', '')
@@ -740,7 +670,7 @@ class AdmxParser:
 
     def _lookup_supported_description(
         self, ref: str, admx_base_name: str
-    ) -> Optional[str]:
+    ) -> str | None:
         prefix, _, name = ref.strip().rpartition(':')
         owner = self._reference_owner(prefix, admx_base_name)
         if not owner or not name:
@@ -751,9 +681,7 @@ class AdmxParser:
         fallback = self._get_string(owner, name)
         return self._clean_text(fallback) if fallback is not None else None
 
-    def _compute_languages(
-        self, explicit: Optional[Sequence[str]]
-    ) -> List[str]:
+    def _compute_languages(self, explicit: Sequence[str] | None) -> list[str]:
         if explicit:
             chosen = list(dict.fromkeys(explicit))
             for language in chosen:
@@ -766,14 +694,6 @@ class AdmxParser:
             if name != 'en-us'
         )
         return [*discovered, 'en-US']
-
-    def _extract_namespace(self, node: Any) -> str:
-        if '}' in node.tag:
-            return node.tag.split('}', 1)[0].strip('{')
-        return ''
-
-    def _local_name(self, tag: str) -> str:
-        return tag.split('}', 1)[1] if '}' in tag else tag
 
     def _node_text(self, node: Any) -> str:
         return ''.join(node.itertext()) if node is not None else ''
@@ -798,7 +718,7 @@ class AdmxParser:
             lines.pop(0)
         while lines and not lines[-1]:
             lines.pop()
-        cleaned: List[str] = []
+        cleaned: list[str] = []
         blank_seen = False
         for line in lines:
             if line:
@@ -822,7 +742,7 @@ class AdmxParser:
             return trimmed[len('SUPPORTED_') :]
         return trimmed
 
-    def _build_key_paths(self, policy_class: str, key_path: str) -> List[str]:
+    def _build_key_paths(self, policy_class: str, key_path: str) -> list[str]:
         if not key_path:
             return []
         normalized = key_path.strip('\\')
@@ -837,7 +757,7 @@ class AdmxParser:
         return [f'{hive}\\{normalized}' for hive in hives]
 
 
-def print_summary(policies: List[Dict[str, object]]) -> None:
+def print_summary(policies: list[dict[str, object]]) -> None:
     if not policies:
         return
     total = len(policies)
@@ -855,109 +775,42 @@ def print_summary(policies: List[Dict[str, object]]) -> None:
 def _serialize_json(payload: object, *, pretty: bool) -> str:
     if not pretty:
         return json.dumps(payload, separators=(',', ':'))
-    if not isinstance(payload, list):
-        return json.dumps(payload, indent=2)
-    prepared_payload, inline_map = _prepare_inline_elements(payload)
-    serialized = json.dumps(prepared_payload, indent=2)
-    if not inline_map:
-        return serialized
-    return _inject_inline_elements(serialized, inline_map, indent_width=2)
+    if isinstance(payload, list):
+        return _format_policies(payload)
+    return json.dumps(payload, indent=2)
 
 
-def _prepare_inline_elements(payload: List[Dict[str, object]]):
-    inline_map: Dict[str, List[Dict[str, object]]] = {}
-    prepared: List[Dict[str, object]] = []
-    for policy in payload:
-        record = dict(policy)
-        elements = record.get('Elements')
-        if isinstance(elements, list):
-            marker = f'__INLINE_ELEMENTS_{len(inline_map)}__'
-            inline_map[marker] = elements
-            record['Elements'] = marker
-        prepared.append(record)
-    return prepared, inline_map
-
-
-def _inject_inline_elements(
-    serialized: str,
-    inline_map: Dict[str, List[Dict[str, object]]],
-    *,
-    indent_width: int,
-) -> str:
-    def replacer(match: Match[str]) -> str:
-        marker = match.group('marker')
-        elements = inline_map.get(marker)
-        if elements is None:
-            return match.group(0)
-        indent = match.group('indent')
-        trailing = match.group('trailing')
-        formatted = _format_inline_elements(elements, indent, indent_width)
-        return f'{indent}"Elements": {formatted}{trailing}'
-
-    return INLINE_ELEMENTS_PATTERN.sub(replacer, serialized)
-
-
-def _format_inline_elements(
-    elements: List[Dict[str, object]], indent: str, indent_width: int
-) -> str:
-    if not elements:
+def _format_policies(policies: list[dict[str, Any]]) -> str:
+    if not policies:
         return '[]'
-    indent_unit = ' ' * indent_width
-    inner_indent = indent + indent_unit
-    encoded_items = [
-        _format_inline_element(element, inner_indent, indent_width)
-        for element in elements
-    ]
-    body = ',\n'.join(encoded_items)
-    return '[\n' + body + '\n' + indent + ']'
+    blocks = []
+    for policy in policies:
+        # Elements is always the last key, so the block ends with "[]\n}"
+        block = json.dumps({**policy, 'Elements': []}, indent=2)
+        if policy['Elements']:
+            rows = ',\n'.join(map(_format_element, policy['Elements']))
+            block = f'{block[:-3]}\n{rows}\n  ]\n}}'
+        blocks.append('  ' + block.replace('\n', '\n  '))
+    return '[\n' + ',\n'.join(blocks) + '\n]'
 
 
-def _format_inline_element(
-    element: Dict[str, object], element_indent: str, indent_width: int
-) -> str:
-    encoded = _inline_object_string(element)
-    nested = {
-        key: value for key, value in element.items() if isinstance(value, list)
-    }
-    if not nested:
-        return f'{element_indent}{encoded}'
-    for key, value in nested.items():
-        formatted_list = _format_nested_list(
-            value, element_indent, indent_width
-        )
-        raw = json.dumps(value, separators=(', ', ': '))
-        encoded = encoded.replace(
-            f'"{key}": {raw}', f'"{key}": {formatted_list}', 1
-        )
-    if encoded.endswith(' }'):
-        encoded = encoded[:-2] + '\n' + element_indent + '}'
-    return f'{element_indent}{encoded}'
+def _format_element(element: dict[str, object]) -> str:
+    fields = []
+    end = ' }'
+    for key, value in element.items():
+        text = json.dumps(value)
+        if isinstance(value, list):
+            end = '\n    }'
+            if value:
+                rows = ',\n'.join(f'        {_inline(row)}' for row in value)
+                text = f'[\n{rows}\n      ]'
+        fields.append(f'"{key}": {text}')
+    return '    { ' + ', '.join(fields) + end
 
 
-def _format_nested_list(
-    values: List[object], element_indent: str, indent_width: int
-) -> str:
-    if not values:
-        return '[]'
-    indent_unit = ' ' * indent_width
-    list_indent = element_indent + indent_unit
-    entry_indent = element_indent + (indent_unit * 2)
-    formatted_entries = []
-    for entry in values:
-        if isinstance(entry, dict):
-            entry_text = _inline_object_string(entry)
-        else:
-            entry_text = json.dumps(entry)
-        formatted_entries.append(f'{entry_indent}{entry_text}')
-    return '[\n' + ',\n'.join(formatted_entries) + '\n' + list_indent + ']'
-
-
-def _inline_object_string(value: Dict[str, object]) -> str:
-    encoded = json.dumps(value, separators=(', ', ': '))
-    if encoded.startswith('{') and encoded.endswith('}'):
-        inner = encoded[1:-1].strip()
-        encoded = f'{{ {inner} }}'
-    return encoded
+def _inline(value: object) -> str:
+    text = json.dumps(value)
+    return f'{{ {text[1:-1]} }}' if isinstance(value, dict) else text
 
 
 def _output_path(path: Path) -> Path:
@@ -985,39 +838,22 @@ def _write_exports(
     for path in (first, second):
         path.parent.mkdir(parents=True, exist_ok=True)
 
-    with TemporaryDirectory(dir=second.parent) as temp:
-        staged_categories = Path(temp) / 'categories'
-        staged_categories.write_text(categories, encoding='utf-8')
-        stage = Path(mkdtemp(dir=first.parent))
-        staged_policies = stage / 'policies'
-        backup = stage / 'previous'
-        keep_backup = False
-        try:
-            staged_policies.write_text(policies, encoding='utf-8')
-            had_previous = first.exists()
-            if had_previous:
-                shutil.copy2(first, backup)
-            staged_policies.replace(first)
-            try:
-                staged_categories.replace(second)
-            except (OSError, KeyboardInterrupt):
-                if had_previous:
-                    keep_backup = True
-                    backup.replace(first)
-                    keep_backup = False
-                else:
-                    first.unlink()
-                raise
-        finally:
-            if keep_backup:
-                LOG.error(
-                    'Rollback failed. Previous policies saved at %s', backup
-                )
-            else:
-                shutil.rmtree(stage)
+    # siblings, not tempfile: its private permissions would stick to the exports
+    staged = []
+    try:
+        for path, text in ((first, policies), (second, categories)):
+            temp = path.with_name(f'{path.name}.{os.getpid()}.tmp')
+            with temp.open('x', encoding='utf-8') as file:
+                staged.append((temp, path))
+                file.write(text)
+        for temp, path in staged:
+            temp.replace(path)
+    finally:
+        for temp, _ in staged:
+            temp.unlink(missing_ok=True)
 
 
-def main(argv: Optional[Sequence[str]] = None) -> int:
+def main(argv: Sequence[str] | None = None) -> int:
     parser = build_argument_parser()
     args = parser.parse_args(argv)
 

@@ -902,7 +902,7 @@
 - File: AppDeviceInventory.admx
   CategoryName: AppDeviceInventory
   CategoryKey: AppDeviceInventory:AppDeviceInventory
-  PolicyName: TurnOffAPISamping
+  PolicyName: TurnOffAPISampling
   Class: Machine
   NameSpace: Microsoft.Policies.AppDeviceInventory
   Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
@@ -918,7 +918,7 @@
     If you disable or do not configure this policy, API Sampling will be turned on.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\AppCompat
-  ValueName: DisableAPISamping
+  ValueName: DisableAPISampling
   Elements:
   - Type: EnabledValue
     ValueType: Decimal
@@ -976,6 +976,35 @@
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\AppCompat
   ValueName: DisableWin32AppBackup
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: AppDeviceInventory.admx
+  CategoryName: AppDeviceInventory
+  CategoryKey: AppDeviceInventory:AppDeviceInventory
+  PolicyName: TurnOffApplicationInboxDependencyData
+  Class: Machine
+  NameSpace: Microsoft.Policies.AppDeviceInventory
+  Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
+  DisplayName: Turn off application inbox dependency component
+  ExplainText: 'This policy controls the state of the application inbox dependency
+    component. The application inbox dependency component tracks application dependencies
+    for compatibility problems.
+
+
+    If you enable this policy, the application inbox dependency component will not
+    be run.
+
+
+    If you disable or do not configure this policy, the application inbox dependency
+    component may run.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\AppCompat
+  ValueName: DisableApplicationInboxDependencyData
   Elements:
   - Type: EnabledValue
     ValueType: Decimal
@@ -2264,6 +2293,122 @@
 - File: AppPrivacy.admx
   CategoryName: AppPrivacy
   CategoryKey: AppPrivacy:AppPrivacy
+  PolicyName: LetAppsAccessPasskeys
+  Class: Machine
+  NameSpace: Microsoft.Policies.AppPrivacy
+  Supported: Windows_10_0 - At least Windows Server 2016, Windows 10
+  DisplayName: Let Windows apps access passkeys
+  ExplainText: 'This policy setting specifies whether apps can access passkeys.
+
+
+    You can specify either a default setting for all apps or a per-app setting by
+    specifying a Package Family Name. You can get the Package Family Name for an app
+    by using the Get-AppPackage Windows PowerShell cmdlet. A per-app setting overrides
+    the default setting.
+
+
+    If you choose the "User is in control" option, employees in your organization
+    can decide whether apps can access passkeys by using Settings > Privacy on the
+    device.
+
+
+    If you choose the "Force Allow" option, apps are allowed to access passkeys and
+    employees in your organization cannot change it.
+
+
+    If you choose the "Force Deny" option, apps are not allowed to access passkeys
+    and employees in your organization cannot change it.
+
+
+    If you disable or do not configure this policy setting, employees in your organization
+    can decide whether apps can access passkeys by using Settings > Privacy on the
+    device.
+
+
+    If an app is open when this Group Policy object is applied on a device, employees
+    must restart the app or device for the policy changes to be applied to the app.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\AppPrivacy
+  Elements:
+  - Type: Enum
+    ValueName: LetAppsAccessPasskeys
+    Items:
+    - DisplayName: User is in control
+      ValueType: Decimal
+      Data: '0'
+    - DisplayName: Force Allow
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Force Deny
+      ValueType: Decimal
+      Data: '2'
+  - Type: MultiText
+    ValueName: LetAppsAccessPasskeys_UserInControlOfTheseApps
+  - Type: MultiText
+    ValueName: LetAppsAccessPasskeys_ForceAllowTheseApps
+  - Type: MultiText
+    ValueName: LetAppsAccessPasskeys_ForceDenyTheseApps
+- File: AppPrivacy.admx
+  CategoryName: AppPrivacy
+  CategoryKey: AppPrivacy:AppPrivacy
+  PolicyName: LetAppsAccessPasskeysEnumeration
+  Class: Machine
+  NameSpace: Microsoft.Policies.AppPrivacy
+  Supported: Windows_10_0 - At least Windows Server 2016, Windows 10
+  DisplayName: Let Windows apps autofill passkeys
+  ExplainText: 'This policy setting specifies whether apps can autofill passkeys.
+
+
+    You can specify either a default setting for all apps or a per-app setting by
+    specifying a Package Family Name. You can get the Package Family Name for an app
+    by using the Get-AppPackage Windows PowerShell cmdlet. A per-app setting overrides
+    the default setting.
+
+
+    If you choose the "User is in control" option, employees in your organization
+    can decide whether apps can autofill passkeys by using Settings > Privacy on the
+    device.
+
+
+    If you choose the "Force Allow" option, apps are allowed to autofill passkeys
+    and employees in your organization cannot change it.
+
+
+    If you choose the "Force Deny" option, apps are not allowed to autofill passkeys
+    and employees in your organization cannot change it.
+
+
+    If you disable or do not configure this policy setting, employees in your organization
+    can decide whether apps can autofill passkeys by using Settings > Privacy on the
+    device.
+
+
+    If an app is open when this Group Policy object is applied on a device, employees
+    must restart the app or device for the policy changes to be applied to the app.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\AppPrivacy
+  Elements:
+  - Type: Enum
+    ValueName: LetAppsAccessPasskeysEnumeration
+    Items:
+    - DisplayName: User is in control
+      ValueType: Decimal
+      Data: '0'
+    - DisplayName: Force Allow
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Force Deny
+      ValueType: Decimal
+      Data: '2'
+  - Type: MultiText
+    ValueName: LetAppsAccessPasskeysEnumeration_UserInControlOfTheseApps
+  - Type: MultiText
+    ValueName: LetAppsAccessPasskeysEnumeration_ForceAllowTheseApps
+  - Type: MultiText
+    ValueName: LetAppsAccessPasskeysEnumeration_ForceDenyTheseApps
+- File: AppPrivacy.admx
+  CategoryName: AppPrivacy
+  CategoryKey: AppPrivacy:AppPrivacy
   PolicyName: LetAppsAccessPhone
   Class: Machine
   NameSpace: Microsoft.Policies.AppPrivacy
@@ -2895,6 +3040,66 @@
     ValueName: LetAppsAccessBackgroundSpatialPerception_ForceAllowTheseApps
   - Type: MultiText
     ValueName: LetAppsAccessBackgroundSpatialPerception_ForceDenyTheseApps
+- File: AppPrivacy.admx
+  CategoryName: AppPrivacy
+  CategoryKey: AppPrivacy:AppPrivacy
+  PolicyName: LetAppsAccessForegroundText
+  Class: Machine
+  NameSpace: Microsoft.Policies.AppPrivacy
+  Supported: Windows_11_0_25H2 - At least Windows 11 Version 25H2
+  DisplayName: Let Windows apps access text content from foreground applications
+  ExplainText: 'This policy setting specifies whether Windows apps can access text
+    content from foreground applications.
+
+    You can specify either a default setting for all apps or a per-app setting by
+    specifying a Package Family Name. You can get the Package Family Name for an app
+    by using the Get-AppPackage Windows PowerShell cmdlet. A per-app setting overrides
+    the default setting.
+
+
+    If you choose the "User is in control" option, employees in your organization
+    can decide whether Windows apps can access text content from foreground applications
+    by using Settings > Privacy on the device.
+
+
+    If you choose the "Force Allow" option, Windows apps are allowed to access text
+    content from foreground applications and employees in your organization cannot
+    change it.
+
+
+    If you choose the "Force Deny" option, Windows apps are not allowed to access
+    text content from foreground applications and employees in your organization cannot
+    change it.
+
+
+    If you disable or do not configure this policy setting, employees in your organization
+    can decide whether Windows apps can access text content from foreground applications
+    by using Settings > Privacy on the device.
+
+
+    If an app is open when this Group Policy object is applied on a device, employees
+    must restart the app or device for the policy changes to be applied to the app.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\AppPrivacy
+  Elements:
+  - Type: Enum
+    ValueName: LetAppsAccessForegroundText
+    Items:
+    - DisplayName: User is in control
+      ValueType: Decimal
+      Data: '0'
+    - DisplayName: Force Allow
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Force Deny
+      ValueType: Decimal
+      Data: '2'
+  - Type: MultiText
+    ValueName: LetAppsAccessForegroundText_UserInControlOfTheseApps
+  - Type: MultiText
+    ValueName: LetAppsAccessForegroundText_ForceAllowTheseApps
+  - Type: MultiText
+    ValueName: LetAppsAccessForegroundText_ForceDenyTheseApps
 - File: appv.admx
   CategoryName: CAT_AppV
   CategoryKey: appv:CAT_AppV
@@ -4013,13 +4218,13 @@
     line-of-business (LOB) or developer-signed packaged Microsoft Store apps.
 
 
-    If you enable this policy setting, you can install any LOB or developer-signed
-    packaged Microsoft Store app (which must be signed with a certificate chain that
-    can be successfully validated by the local computer).
+    If you enable or do not configure this policy setting, you can install any LOB
+    or developer-signed packaged Microsoft Store app (which must be signed with a
+    certificate chain that can be successfully validated by the local computer).
 
 
-    If you disable or do not configure this policy setting, you cannot install LOB
-    or developer-signed packaged Microsoft Store apps.'
+    If you disable this policy setting, you cannot install LOB or developer-signed
+    packaged Microsoft Store apps.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\Appx
   ValueName: AllowAllTrustedApps
@@ -4420,8 +4625,8 @@
   PolicyName: RemoveDefaultMicrosoftStorePackages
   Class: Machine
   NameSpace: Microsoft.Policies.Appx
-  Supported: Windows_11_0_25H2_NOSERVER_ENTERPRISE_EDUCATION - At least Windows 11
-    Version 25H2 Enterprise or Windows 11 Version 25H2 Education
+  Supported: Windows_11_0_24H2_NOSERVER_ENTERPRISE_EDUCATION - At least Windows 11
+    Version 24H2 Enterprise or Windows 11 Version 24H2 Education
   DisplayName: Remove Default Microsoft Store packages from the system.
   ExplainText: 'Removes Default Microsoft Store packages from the system.
 
@@ -4433,19 +4638,36 @@
     Unselected apps in the list will not be removed.
 
 
-    Default is ''disabled'' (key not present).
-
-
-    If the policy is disabled or not configured, no Default Microsoft Store packages
-    will be removed from the system.
-
-
     * This is a headless app (no UI)
 
 
     ** This app is the default handler for a common file type or protocol. Removing
     this app might result in a degraded user experience. We do not recommend removing
-    this app.'
+    this app.
+
+
+    If you enable this policy, you can also remove an app by entering the app''s package
+    family name(e.g., Microsoft.WindowsCalculator_8wekyb3d8bbwe) in the dynamic list
+    under "Specify additional package family names to remove.".
+
+
+    If this policy is enabled, reinstallation of a previously removed app requires
+    de-selecting the app from the provided list or removing the app''s package family
+    name from the dynamic list.
+
+
+    You cannot remove Windows System components via the dynamic app removal list.
+
+
+    Validation of package family names in the dynamic app removal list occurs upon
+    user login, not at policy configuration time.
+
+
+    Default is ''disabled'' (key not present).
+
+
+    If the policy is disabled or not configured, no Default apps will be removed from
+    the system.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\Appx\RemoveDefaultMicrosoftStorePackages
   ValueName: Enabled
@@ -4650,6 +4872,11 @@
     FalseValue: '0'
     KeyPath:
     - HKLM\Software\Policies\Microsoft\Windows\Appx\RemoveDefaultMicrosoftStorePackages\Microsoft.Xbox.TCUI_8wekyb3d8bbwe
+  - Type: MultiText
+    ValueName: DynamicRemovalList
+    Required: false
+    KeyPath:
+    - HKLM\Software\Policies\Microsoft\Windows\Appx\RemoveDefaultMicrosoftStorePackages
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -7208,6 +7435,79 @@
   - Type: DisabledValue
     ValueType: Decimal
     Data: '0'
+- File: CAM_AI.admx
+  CategoryName: WindowsAI
+  CategoryKey: WindowsCopilot:WindowsAI
+  PolicyName: ConfigureAgentConnectors
+  Class: Machine
+  NameSpace: Microsoft.Policies.WindowsAI
+  Supported: Windows_10_0 - At least Windows Server 2016, Windows 10
+  DisplayName: Configure Agent Connectors
+  ExplainText: Enable or Disable Agent Connectors.
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\WindowsAI
+  Elements:
+  - Type: Enum
+    ValueName: ConfigureAgentConnectors
+    Items:
+    - DisplayName: User in Control
+      ValueType: Decimal
+      Data: '0'
+    - DisplayName: Force Enable
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Force Disable
+      ValueType: Decimal
+      Data: '2'
+- File: CAM_AI.admx
+  CategoryName: WindowsAI
+  CategoryKey: WindowsCopilot:WindowsAI
+  PolicyName: AgentConsentDuration
+  Class: Machine
+  NameSpace: Microsoft.Policies.WindowsAI
+  Supported: Windows_11_0_NOSERVER_ENTERPRISE_EDUCATION_PRO_SANDBOX - At least Windows
+    11 Pro, Enterprise, or Education with Windows Sandbox
+  DisplayName: Agent Consent Duration
+  ExplainText: 'Specifies how long, in hours, an "Allow" consent response for agent
+    capabilities remains valid before the user is prompted again.
+
+
+    If this policy is enabled, the value must be from 1 (1 hour) to 8760 (1 year).
+    The configured value is used as the default expiration time for all "Allow" consent
+    responses for agent capabilities.
+
+
+    If this policy is not configured, or if the value is outside the allowed range,
+    the default is 720 hours (30 days).'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\WindowsAI
+  Elements:
+  - Type: Decimal
+    ValueName: AgentConsentDuration
+    MinValue: '1'
+    MaxValue: '8760'
+- File: CAM_AI.admx
+  CategoryName: WindowsAI
+  CategoryKey: WindowsCopilot:WindowsAI
+  PolicyName: AgentConnectorAccessPolicy
+  Class: Machine
+  NameSpace: Microsoft.Policies.WindowsAI
+  Supported: Windows_10_0 - At least Windows Server 2016, Windows 10
+  DisplayName: Agent Connector Access Policy
+  ExplainText: 'This policy setting allows you to define a list of allowed connections
+    between MCP hosts and MCP servers.
+
+
+    The format of this list will be a JSON string that adheres to the schema at https://go.microsoft.com/fwlink/?LinkId=2363700.
+
+
+    If this policy is not configured, the MCP host may connect to any MCP server with
+    user consent.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\WindowsAI
+  Elements:
+  - Type: Text
+    ValueName: AgentConnectorAccessPolicy
 - File: Camera.admx
   CategoryName: L_Camera_GroupPolicyCategory
   CategoryKey: Camera:L_Camera_GroupPolicyCategory
@@ -7234,6 +7534,51 @@
   - Type: DisabledValue
     ValueType: Decimal
     Data: '0'
+- File: Camera.admx
+  CategoryName: L_Camera_GroupPolicyCategory
+  CategoryKey: Camera:L_Camera_GroupPolicyCategory
+  PolicyName: ConfigureCameraOptions
+  Class: Machine
+  NameSpace: Microsoft.Policies.Camera
+  Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
+  DisplayName: Configure Camera Options
+  ExplainText: 'This policy setting allows you to control the behavior of Camera devices
+    on the machine.
+
+
+    If you enable this policy setting, you can select one of the following modes:
+
+
+    AutoShare: Camera devices will be shared among multiple applications, allowing
+    them to access the camera simultaneously.
+
+    This mode is useful for scenarios where multiple applications need to use the
+    camera at the same time.
+
+
+    SafeMode: Camera devices will be auto-shared and operate in a restricted mode,
+    limiting their functionality and access to certain features.
+
+    This mode is designed to enhance reliability of the camera.
+
+
+    If you disable or do not configure this policy setting, Camera devices will function
+    in their default
+
+    mode without any restrictions.'
+  KeyPath:
+  - HKLM\software\Policies\Microsoft\Camera
+  ValueName: ConfigureCameraOptions
+  Elements:
+  - Type: Enum
+    ValueName: ConfigureCameraOptions
+    Items:
+    - DisplayName: AutoShare
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: SafeMode
+      ValueType: Decimal
+      Data: '2'
 - File: CEIPEnable.admx
   CategoryName: WindowsCEIPCat
   CategoryKey: CEIPEnable:WindowsCEIPCat
@@ -7754,6 +8099,61 @@
   KeyPath:
   - HKCU\Software\Policies\Microsoft\Windows\CloudContent
   ValueName: EnableOrganizationalMessages
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: CloudContent.admx
+  CategoryName: CloudContent
+  CategoryKey: CloudContent:CloudContent
+  PolicyName: DisableGetStarted
+  Class: Machine
+  NameSpace: Microsoft.Policies.CloudContent
+  Supported: Windows_11_0_NOSERVER - At least Windows 11
+  DisplayName: Disable Get Started
+  ExplainText: 'This policy setting turns off the Windows Get Started experience.
+
+
+    If you enable this policy setting, Get Started will not launch automatically and
+    close immediately if launched manually. Related background tasks will not run.
+
+
+    If you disable or do not configure this policy setting, Get Started remains available
+    and may appear to help users learn about Windows.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\CloudContent
+  ValueName: DisableGetStarted
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: CloudContent.admx
+  CategoryName: CloudContent
+  CategoryKey: CloudContent:CloudContent
+  PolicyName: DisableCopilotPinScreen
+  Class: Machine
+  NameSpace: Microsoft.Policies.CloudContent
+  Supported: Windows_11_0_NOSERVER - At least Windows 11
+  DisplayName: Disable Copilot Pin Screen
+  ExplainText: 'Prevents Windows from showing Microsoft 365 Copilot recommendations
+    at sign-in. This does not disable Copilot or affect licensing.
+
+
+    If you enable this policy setting, the Microsoft 365 Copilot setup guidance will
+    not launch automatically at sign-in.
+
+
+    If you disable or do not configure this policy setting, the Microsoft 365 Copilot
+    setup guidance may appear at sign-in to help users discover and set up Copilot.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\CloudContent
+  ValueName: DisableCopilotPinScreen
   Elements:
   - Type: EnabledValue
     ValueType: Decimal
@@ -9653,6 +10053,40 @@
   KeyPath:
   - HKLM\Software\Policies\Microsoft\FIDO
   ValueName: EnableFIDODeviceLogon
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: CredentialProviders.admx
+  CategoryName: Logon
+  CategoryKey: Logon:Logon
+  PolicyName: EnableNFCTapLocationIndicator
+  Class: Machine
+  NameSpace: Microsoft.Policies.CredentialProviders
+  Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
+  DisplayName: Show NFC tap location indicator on logon screen
+  ExplainText: 'This policy setting controls whether the NFC tap location indicator
+    is displayed on the logon screen.
+
+
+    The NFC tap location indicator is a visual overlay that shows users where to tap
+    their NFC security key or badge on the device. It appears when an NFC-capable
+    credential provider is selected and the device has a configured NFC antenna location
+    on the device screen or bezel.
+
+
+    If you enable or don''t configure this policy setting, the NFC tap location indicator
+    is shown when applicable.
+
+
+    If you disable this policy setting, the NFC tap location indicator is never shown,
+    even if the device has a configured NFC antenna location.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\System
+  ValueName: EnableNFCTapLocationIndicator
   Elements:
   - Type: EnabledValue
     ValueType: Decimal
@@ -20354,7 +20788,7 @@
     If you disable or do not configure this policy setting, the maximum size of the
     log file will be set to the locally configured value. This value can be changed
     by the local administrator using the Log Properties dialog, and it defaults to
-    1 megabyte.'
+    20 megabytes.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\EventLog\Application
   Elements:
@@ -20524,7 +20958,7 @@
     If you disable or do not configure this policy setting, the maximum size of the
     log file will be set to the locally configured value. This value can be changed
     by the local administrator using the Log Properties dialog, and it defaults to
-    20 megabytes.'
+    40 megabytes.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\EventLog\Security
   Elements:
@@ -20720,7 +21154,7 @@
     If you disable or do not configure this policy setting, the maximum size of the
     log file will be set to the locally configured value. This value can be changed
     by the local administrator using the Log Properties dialog, and it defaults to
-    1 megabyte.'
+    20 megabytes.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\EventLog\Setup
   Elements:
@@ -20890,7 +21324,7 @@
     If you disable or do not configure this policy setting, the maximum size of the
     log file will be set to the locally configured value. This value can be changed
     by the local administrator using the Log Properties dialog, and it defaults to
-    1 megabyte.'
+    20 megabytes.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\EventLog\System
   Elements:
@@ -21312,6 +21746,63 @@
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\Explorer
   ValueName: DisableAdvancedSettingsSourceIntegration
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: Explorer.admx
+  CategoryName: WindowsExplorer
+  CategoryKey: Windows:WindowsExplorer
+  PolicyName: DisableFileExplorerPrelaunch
+  Class: Machine
+  NameSpace: Microsoft.Policies.WindowsExplorer2
+  Supported: Windows_11_0_22H2_NOSERVER - At least Windows 11 Version 22H2
+  DisplayName: Disable File Explorer feature to prelaunch a window in the background
+  ExplainText: This policy prevents users from enabling the Prelaunch feature in File
+    Explorer, which creates a window in the background to accelerate the launch experience
+    and improve responsiveness.
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\Explorer
+  ValueName: DisableFileExplorerPrelaunch
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: Explorer.admx
+  CategoryName: WindowsExplorer
+  CategoryKey: Windows:WindowsExplorer
+  PolicyName: MakePrintScreenKeyYieldable
+  Class: Machine
+  NameSpace: Microsoft.Policies.WindowsExplorer2
+  Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
+  DisplayName: Make Print Screen key yieldable
+  ExplainText: 'This policy setting determines whether the Print Screen key can be
+    yielded to other applications.
+
+
+    If you enable this policy setting, the print Screen key can be intercepted by
+    applications, allowing them to override the default screenshot functionality.
+
+
+    If you disable this policy setting, the print Screen key will retain its legacy
+    behavior for taking screenshots and cannot be intercepted by applications.
+
+
+    If this policy is not configured, the print Screen key can be intercepted by applications,
+    allowing them to override the default screenshot functionality, same as the enabled
+    behaviour.
+
+
+    Note: This setting may require a system restart to take effect.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\Explorer
+  ValueName: MakePrintScreenKeyYieldable
   Elements:
   - Type: EnabledValue
     ValueType: Decimal
@@ -25573,7 +26064,13 @@
   KeyPath:
   - HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System
   ValueName: DisableBkGndGroupPolicy
-  Elements: []
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
 - File: GroupPolicy.admx
   CategoryName: PolicyPolicies
   CategoryKey: GroupPolicy:PolicyPolicies
@@ -34149,6 +34646,34 @@
     ValueName: DmsaRealms
     KeyPath:
     - HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: Kerberos.admx
+  CategoryName: kerberos
+  CategoryKey: Kerberos:kerberos
+  PolicyName: EnableTryIPSPN
+  Class: Machine
+  NameSpace: Microsoft.Policies.Kerberos
+  Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
+  DisplayName: Allow IP address-based SPNs during Kerberos authentication
+  ExplainText: 'This policy setting allows you to configure Kerberos to use IP address-based
+    service principal names (SPNs).
+
+
+    If you enable this policy setting, the Kerberos client will attempt to use IP
+    address-based SPNs when connecting to a service.
+
+
+    If you disable or do not configure this policy setting, Kerberos will not attempt
+    to use IP address-based SPNs.'
+  KeyPath:
+  - HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\Kerberos\Parameters
+  ValueName: TryIPSPN
+  Elements:
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -49144,16 +49669,16 @@
   NameSpace: Microsoft.Policies.NetworkConnections
   Supported: WindowsXP - At least Windows Server 2003 operating systems or Windows
     XP Professional
-  DisplayName: Prohibit installation and configuration of Network Bridge on your DNS
-    domain network
+  DisplayName: Prohibit installation and configuration of Network Bridge on your network.
   ExplainText: 'Determines whether a user can install and configure the Network Bridge.
 
 
-    Important: This settings is location aware. It only applies when a computer is
-    connected to the same DNS domain network it was connected to when the setting
-    was refreshed on that computer. If a computer is connected to a DNS domain network
-    other than the one it was connected to when the setting was refreshed, this setting
-    does not apply.
+    Important: This setting is location aware on AD domain-joined devices. It only
+    applies when a computer is connected to the same DNS domain network it was connected
+    to when the setting was refreshed on that computer. If a computer is connected
+    to a DNS domain network other than the one it was connected to when the setting
+    was refreshed, this setting doesn''t apply. On Entra-joined devices, this setting
+    will apply to all networks.
 
 
     The Network Bridge allows users to create a layer 2 MAC bridge, enabling them
@@ -50702,6 +51227,113 @@
   - HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\NTLM\Parameters
   ValueName: LogEnhancedAuditEvents
   Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: Ntlm.admx
+  CategoryName: NTLM
+  CategoryKey: Ntlm:NTLM
+  PolicyName: BlockNtlm
+  Class: Machine
+  NameSpace: Microsoft.Policies.NTLM
+  Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
+  DisplayName: NTLM Enhanced Blocking
+  ExplainText: 'This policy setting allows the NTLM security package to block NTLM
+    authentication requests based on the new, enhanced blocking policies at the Machine
+    level.
+
+
+    These enhanced blocking policies allow you to block NTLM authentication based
+    on new criteria, such as the type of the account, the role of the device, or the
+    type of application.
+
+
+    If the overall policy is set to "Disabled" or "Not Configured", the subsettings
+    below will not take effect. If the overall policy is set to "Enabled", the subpolicies
+    below will take effect based on their configuration.
+
+
+    Unless configured, all policies are set to "Audit" mode. Policies that are set
+    to "Audit" will log a warning about the NTLM request that could be blocked, but
+    will not block it. Multiple policies that are marked as "Audit" can be enabled
+    at the same time, and they will be logged in an unified event log.
+
+
+    If any policy is marked as "Enabled", the NTLM authentication request will be
+    blocked if it matches the criteria of the policy. If multiple policies are marked
+    as "Enabled", the NTLM authentication request will be blocked if it matches the
+    criteria of any of the policies. An event log will be generated for the first
+    policy that blocks the NTLM authentication.
+
+
+    In scenarios where there are both "Audit" and "Enabled" policies, the "Enabled"
+    policy will take precedence.
+
+
+    All of the enhanced blocking policies outlined here share the same allow list,
+    which specifies the accounts, devices, and applications that are allowed to use
+    NTLM authentication. The allow list can contain a series of target names or SPNs
+    to allow the authentication.
+
+
+    For more information, please visit aka.ms/ntlmlogandblock.'
+  KeyPath:
+  - HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System\NTLM\Parameters
+  ValueName: EnhancedNtlmBlocks
+  Elements:
+  - Type: Enum
+    ValueName: BlockDomainAccountSSO
+    Items:
+    - DisplayName: Audit
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Enabled
+      ValueType: Decimal
+      Data: '2'
+    - DisplayName: Disabled
+      ValueType: Decimal
+      Data: '0'
+  - Type: Enum
+    ValueName: BlockDomainControllerAuth
+    Items:
+    - DisplayName: Audit
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Enabled
+      ValueType: Decimal
+      Data: '2'
+    - DisplayName: Disabled
+      ValueType: Decimal
+      Data: '0'
+  - Type: Enum
+    ValueName: EnforceMachineBinding
+    Items:
+    - DisplayName: Audit
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Enabled
+      ValueType: Decimal
+      Data: '2'
+    - DisplayName: Disabled
+      ValueType: Decimal
+      Data: '0'
+  - Type: Enum
+    ValueName: BlockAll
+    Items:
+    - DisplayName: Audit
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Enabled
+      ValueType: Decimal
+      Data: '2'
+    - DisplayName: Disabled
+      ValueType: Decimal
+      Data: '0'
+  - Type: MultiText
+    ValueName: EnhancedMachineBlockingAllowList
   - Type: EnabledValue
     ValueType: Decimal
     Data: '1'
@@ -59452,7 +60084,7 @@
   PolicyName: ConfigureRpcAuthnLevelPrivacyEnabled
   Class: Machine
   NameSpace: Microsoft.Policies.Printing
-  Supported: Windows_10_0 - At least Windows Server 2016, Windows 10
+  Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
   DisplayName: Configure RPC packet level privacy setting for incoming connections
   ExplainText: 'This policy setting controls whether packet level privacy is enabled
     for RPC for incoming connections.
@@ -59659,6 +60291,52 @@
   - HKLM\Software\Policies\Microsoft\Windows NT\Printers\WPP
   ClientExtension: '{9F02E2F5-5A41-4D1A-B473-4617E84BC957}'
   ValueName: WindowsProtectedPrintGroupPolicyState
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: Printing.admx
+  CategoryName: Printers
+  CategoryKey: Windows:Printers
+  PolicyName: ConfigureWindowsReadyPrintDriverRanking
+  Class: Machine
+  NameSpace: Microsoft.Policies.Printing
+  Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
+  DisplayName: Configure Windows Ready Print driver ranking
+  ExplainText: 'Determines whether Windows Ready Print driver ranking is enabled on
+    this computer.
+
+
+    When enabled, Windows will prefer the Microsoft IPP Class Driver for printers
+    that support the Internet Printing Protocol (IPP). This applies to both network-connected
+    IPP printers and USB-connected printers that support IPP over USB.
+
+
+    If you enable this setting, Windows will prioritize the Microsoft IPP Class Driver
+    during automatic driver selection for eligible printers.
+
+
+    If you disable this setting, Windows will use the default driver selection behavior.
+
+
+    If you do not configure this setting, the local administrator setting will be
+    used instead. If neither setting is configured, Windows Ready Print driver ranking
+    is enabled by default.
+
+
+    Note: This Group Policy setting takes precedence over the local administrator
+    setting. This setting only affects automatic driver selection during initial printer
+    setup. Existing printer installations are not changed. A full uninstall and reinstallation
+    of a printer is required for a change in this setting to take effect.
+
+
+    For more information, see https://go.microsoft.com/fwlink/?linkid=2364024.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows NT\Printers\DriverRanking
+  ValueName: UseWindowsReadyPrintDriverRankingGroupPolicy
   Elements:
   - Type: EnabledValue
     ValueType: Decimal
@@ -61258,6 +61936,38 @@
   - Type: DisabledValue
     ValueType: Decimal
     Data: '1'
+- File: ReAgent.admx
+  CategoryName: WinRE
+  CategoryKey: ReAgent:WinRE
+  PolicyName: AllowTrustedOfflineScan
+  Class: Machine
+  NameSpace: Microsoft.Policies.WinRE
+  Supported: Windows_10_0 - At least Windows Server 2016, Windows 10
+  DisplayName: Allow offline scan from trusted Windows Recovery Environment
+  ExplainText: 'Requirements: Windows 10
+
+    Description: This policy setting controls whether offline scan should be allowed
+    from a trusted Windows Recovery Environment.
+
+
+    If you enable this policy setting, offline scan will execute without prompting
+    for BitLocker recovery key, as long as the Windows Recovery Environment is trusted
+    by BitLocker.
+
+
+    If you disable or do not configure this policy setting, offline scan will prompt
+    the user for BitLocker recovery key to unlock the OS volume. If user skips unlock
+    the OS volume, offline scan will not execute. This is the default setting.'
+  KeyPath:
+  - HKLM\SOFTWARE\Policies\Microsoft\Windows\WinRE
+  ValueName: AllowTrustedOfflineScan
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
 - File: refs.admx
   CategoryName: Filesystem
   CategoryKey: FileSys:Filesystem
@@ -61298,6 +62008,110 @@
   - Type: DisabledValue
     ValueType: Decimal
     Data: '0'
+- File: refs.admx
+  CategoryName: Filesystem
+  CategoryKey: FileSys:Filesystem
+  PolicyName: BlockExternalBusMount
+  Class: Machine
+  NameSpace: Microsoft.Policies.ReFS
+  Supported: Windows_11_0_22H2 - At least Windows 11 Version 22H2
+  DisplayName: Control mounting ReFS volumes on USB and IEEE 1394 disks
+  ExplainText: 'Controls whether ReFS volumes are allowed to mount on disks attached
+    by USB or IEEE 1394. ReFS is not a supported configuration on hot-pluggable or
+    removable disks.
+
+
+    Block refuses the mount and records an event in the System log.
+
+
+    Audit only allows the mount and records the same event, so the effect of enabling
+    this policy can be assessed before it is enforced.
+
+
+    Off performs no auditing and no blocking.
+
+
+    For a Storage Spaces volume the check applies to the physical disks backing the
+    pool, not to the space itself.
+
+
+    If this policy setting is not configured, the local setting on this computer is
+    used. If no local setting exists, the default behavior for this version of Windows
+    is used.
+
+
+    ReFS reads this setting when it loads, so a restart is required before a change
+    applies. The setting is then evaluated each time a volume mounts, so a volume
+    that is already mounted keeps its current state until it is dismounted and mounted
+    again.'
+  KeyPath:
+  - HKLM\System\CurrentControlSet\Policies
+  Elements:
+  - Type: Enum
+    ValueName: RefsExternalBusMountPolicy
+    Items:
+    - DisplayName: 'Off'
+      ValueType: Decimal
+      Data: '0'
+    - DisplayName: Audit only
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Block
+      ValueType: Decimal
+      Data: '2'
+    Required: true
+- File: refs.admx
+  CategoryName: Filesystem
+  CategoryKey: FileSys:Filesystem
+  PolicyName: BlockHotplugMount
+  Class: Machine
+  NameSpace: Microsoft.Policies.ReFS
+  Supported: Windows_11_0_22H2 - At least Windows 11 Version 22H2
+  DisplayName: Control mounting ReFS volumes on hot-pluggable disks
+  ExplainText: 'Controls whether ReFS volumes are allowed to mount on disks that the
+    storage stack reports as hot-pluggable, whatever bus they are attached by. ReFS
+    is not a supported configuration on hot-pluggable or removable disks.
+
+
+    Block refuses the mount and records an event in the System log.
+
+
+    Audit only allows the mount and records the same event, so the effect of enabling
+    this policy can be assessed before it is enforced.
+
+
+    Off performs no auditing and no blocking.
+
+
+    For a Storage Spaces volume the check applies to the physical disks backing the
+    pool, not to the space itself.
+
+
+    If this policy setting is not configured, the local setting on this computer is
+    used. If no local setting exists, the default behavior for this version of Windows
+    is used.
+
+
+    ReFS reads this setting when it loads, so a restart is required before a change
+    applies. The setting is then evaluated each time a volume mounts, so a volume
+    that is already mounted keeps its current state until it is dismounted and mounted
+    again.'
+  KeyPath:
+  - HKLM\System\CurrentControlSet\Policies
+  Elements:
+  - Type: Enum
+    ValueName: RefsHotplugMountPolicy
+    Items:
+    - DisplayName: 'Off'
+      ValueType: Decimal
+      Data: '0'
+    - DisplayName: Audit only
+      ValueType: Decimal
+      Data: '1'
+    - DisplayName: Block
+      ValueType: Decimal
+      Data: '2'
+    Required: true
 - File: Reliability.admx
   CategoryName: System
   CategoryKey: Windows:System
@@ -66040,6 +66854,40 @@
   - Type: DisabledValue
     ValueType: Decimal
     Data: '0'
+- File: SecureBoot.admx
+  CategoryName: SecureBootCategory
+  CategoryKey: SecureBoot:SecureBootCategory
+  PolicyName: LimitSecureBootRequiredServiceData
+  Class: Machine
+  NameSpace: Microsoft.Policies.SecureBoot
+  Supported: Windows_6_3 - At least Windows Server 2012 R2, Windows 8.1 or Windows
+    RT 8.1
+  DisplayName: Limit Secure Boot Required Service Data
+  ExplainText: 'This policy setting controls whether the operating system emits the
+    daily Secure Boot required service data event. The event contains information
+    about the device''s Secure Boot configuration and firmware variable state, and
+    is normally sent regardless of the Allow Telemetry diagnostic data level because
+    it is classified as security-required.
+
+
+    By enabling this policy setting, the daily Secure Boot required service data event
+    will not be emitted. This is intended for enterprises operating under the Windows
+    Restricted Traffic Limited Functionality Baseline.
+
+
+    If you disable or do not configure this policy setting, the operating system continues
+    to emit the Secure Boot required service data event according to the existing
+    telemetry permission rules.'
+  KeyPath:
+  - HKLM\SYSTEM\CurrentControlSet\Control\SecureBoot
+  ValueName: LimitSecureBootRequiredServiceData
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
 - File: Securitycenter.admx
   CategoryName: SecurityCenter
   CategoryKey: Securitycenter:SecurityCenter
@@ -67228,14 +68076,17 @@
   Supported: Windows_10_0_NOSERVER - At least Windows 10
   DisplayName: Enable Windows Backup
   ExplainText: 'This policy setting allows administrators to configure and manage
-    windows backup for their organization.
+    Windows settings backup for their organization.
 
 
-    If you enable this policy setting, windows backup will occur periodically.
+    If you enable this policy setting, Windows settings backup will occur periodically.
 
 
-    If you disable or do not configure this policy setting, windows backup will not
-    take place.'
+    If you disable this policy setting, Windows settings backup will not take place.
+
+
+    If this policy setting is not configured, Windows settings backup will occur periodically
+    based on eligibility.'
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\SettingSync
   ValueName: EnableWindowsBackup
@@ -67255,14 +68106,14 @@
   Supported: Windows_11_0_24H2 - At least Windows 11 Version 24H2
   DisplayName: Enable Windows Restore
   ExplainText: 'This policy setting allows administrators to configure and manage
-    Windows restore for their organization.
+    Windows settings restore for their organization.
 
 
-    If you enable this policy setting, Windows restore will be enabled.
+    If you enable this policy setting, Windows settings restore will be enabled.
 
 
-    If you disable or do not configure this policy setting, Windows restore will be
-    disabled.'
+    If you disable or do not configure this policy setting, Windows settings restore
+    will be disabled.'
   KeyPath:
   - HKLM\Software\Microsoft\Windows\CurrentVersion\WindowsBackupAndRestore\NodeValues
   ValueName: EnableWindowsRestore
@@ -71492,7 +72343,7 @@
   PolicyName: HideRecommendedSection
   Class: Both
   NameSpace: Microsoft.Policies.StartMenu
-  Supported: Windows_11_0_SE - Windows 11 SE
+  Supported: Windows_11_0_22H2 - At least Windows 11 Version 22H2
   DisplayName: Remove Recommended section from Start Menu
   ExplainText: 'This policy allows you to prevent the Start Menu from displaying a
     list of recommended applications and files.
@@ -71511,7 +72362,7 @@
   PolicyName: HideRecommendedPersonalizedSites
   Class: Both
   NameSpace: Microsoft.Policies.StartMenu
-  Supported: Windows_11_0_SE - Windows 11 SE
+  Supported: Windows_11_0_22H2 - At least Windows 11 Version 22H2
   DisplayName: Remove Personalized Website Recommendations from the Recommended section
     in the Start Menu
   ExplainText: Remove Personalized Website Recommendations from the Recommended section
@@ -74478,6 +75329,66 @@
       ValueType: Decimal
       Data: '2'
     Required: true
+- File: Taskbar.admx
+  CategoryName: StartMenu
+  CategoryKey: Windows:StartMenu
+  PolicyName: DisableTaskbarPosition
+  Class: Both
+  NameSpace: Microsoft.Policies.TaskBar2
+  Supported: Windows_11_0_NOSERVER_ENTERPRISE_EDUCATION_PRO_SANDBOX - At least Windows
+    11 Pro, Enterprise, or Education with Windows Sandbox
+  DisplayName: Disable changing the taskbar position
+  ExplainText: 'This policy setting allows you to prevent users from changing the
+    position of the taskbar.
+
+
+    If you enable this policy setting, the taskbar is moved to the bottom of the screen
+    and the taskbar position setting is grayed out in the Settings app.
+
+
+    If you disable or do not configure this policy setting, users can change the position
+    of the taskbar in the Settings app.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\Explorer
+  - HKCU\Software\Policies\Microsoft\Windows\Explorer
+  ValueName: DisableTaskbarPosition
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: Taskbar.admx
+  CategoryName: StartMenu
+  CategoryKey: Windows:StartMenu
+  PolicyName: DisableTaskbarSize
+  Class: Both
+  NameSpace: Microsoft.Policies.TaskBar2
+  Supported: Windows_11_0_NOSERVER_ENTERPRISE_EDUCATION_PRO_SANDBOX - At least Windows
+    11 Pro, Enterprise, or Education with Windows Sandbox
+  DisplayName: Disable changing the taskbar size
+  ExplainText: 'This policy setting allows you to prevent users from changing the
+    size of the taskbar.
+
+
+    If you enable this policy setting, the taskbar is set to the default size and
+    the taskbar size setting is grayed out in the Settings app.
+
+
+    If you disable or do not configure this policy setting, users can change the size
+    of the taskbar in the Settings app.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\Explorer
+  - HKCU\Software\Policies\Microsoft\Windows\Explorer
+  ValueName: DisableTaskbarSize
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
 - File: TaskScheduler.admx
   CategoryName: TaskScheduler
   CategoryKey: TaskScheduler:TaskScheduler
@@ -80351,18 +81262,31 @@
   Class: Machine
   NameSpace: Microsoft.Policies.TerminalServer
   Supported: TS_SUPPORTED_Vista_SP1 - At least Windows Vista with Service Pack 1
-  DisplayName: Specify SHA1 thumbprints of certificates representing trusted .rdp
-    publishers
-  ExplainText: 'This policy setting allows you to specify a list of Secure Hash Algorithm
-    1 (SHA1) certificate thumbprints that represent trusted Remote Desktop Protocol
-    (.rdp) file publishers.
+  DisplayName: Specify thumbprints of certificates representing trusted .rdp publishers
+  ExplainText: 'This policy setting allows you to specify a list of certificate thumbprints
+    that represent trusted Remote Desktop Protocol (.rdp) file publishers. SHA-256,
+    SHA-384, and SHA-512 thumbprints are supported. SHA-1 thumbprints are deprecated:
+    SHA-1 is no longer considered secure and support for SHA-1 thumbprints will be
+    disabled by default in an upcoming security update. Administrators should migrate
+    all thumbprint entries to SHA-256 or stronger as soon as possible.
 
 
-    If you enable this policy setting, any certificate with an SHA1 thumbprint that
-    matches a thumbprint on the list is trusted. If a user tries to start an .rdp
-    file that is signed by a trusted certificate, the user does not receive any warning
-    messages when they start the file. To obtain the thumbprint, view the certificate
-    details, and then click the Thumbprint field.
+    Thumbprints may be prefixed with the hash algorithm used to produce them. Supported
+    prefixes are "sha256:", "sha384:", and "sha512:" (case-insensitive). For example:
+    sha256:AB0356F2... If no prefix is specified, the entry is treated as a legacy
+    SHA-1 thumbprint.
+
+
+    If the "Do not allow SHA-1 thumbprints" checkbox is enabled, unprefixed entries
+    are ignored. Only SHA-256, SHA-384, and SHA-512 thumbprints will be matched. It
+    is strongly recommended to enable this checkbox now to prepare for the upcoming
+    default change.
+
+
+    If you enable this policy setting, any certificate with a thumbprint that matches
+    a thumbprint on the list is trusted. If a user tries to start an .rdp file that
+    is signed by a trusted certificate, the user does not receive any warning messages
+    when they start the file.
 
 
     If you disable or do not configure this policy setting, no publisher is treated
@@ -80382,13 +81306,22 @@
     publishers and user''s default .rdp settings" policy setting.
 
 
-    If the list contains a string that is not a certificate thumbprint, it is ignored.'
+    If the list contains a string that is not a certificate thumbprint, it is ignored.
+
+
+    See https://go.microsoft.com/fwlink/?LinkId=2368223 for more information.'
   KeyPath:
   - HKLM\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services
   Elements:
   - Type: Text
     ValueName: TrustedCertThumbprints
     Required: true
+  - Type: Boolean
+    ValueName: DisableSHA1CertThumbprints
+    TrueType: Decimal
+    TrueValue: '1'
+    FalseType: Decimal
+    FalseValue: '0'
 - File: TerminalServer.admx
   CategoryName: TS_CLIENT
   CategoryKey: TerminalServer:TS_CLIENT
@@ -80396,18 +81329,25 @@
   Class: User
   NameSpace: Microsoft.Policies.TerminalServer
   Supported: TS_SUPPORTED_Vista_SP1 - At least Windows Vista with Service Pack 1
-  DisplayName: Specify SHA1 thumbprints of certificates representing trusted .rdp
-    publishers
-  ExplainText: 'This policy setting allows you to specify a list of Secure Hash Algorithm
-    1 (SHA1) certificate thumbprints that represent trusted Remote Desktop Protocol
-    (.rdp) file publishers.
+  DisplayName: Specify thumbprints of certificates representing trusted .rdp publishers
+  ExplainText: 'This policy setting allows you to specify a list of certificate thumbprints
+    that represent trusted Remote Desktop Protocol (.rdp) file publishers. SHA-256,
+    SHA-384, and SHA-512 thumbprints are supported. SHA-1 thumbprints are deprecated:
+    SHA-1 is no longer considered secure and support for SHA-1 thumbprints will be
+    disabled by default in an upcoming security update. Users should migrate all thumbprint
+    entries to SHA-256 or stronger as soon as possible.
 
 
-    If you enable this policy setting, any certificate with an SHA1 thumbprint that
-    matches a thumbprint on the list is trusted. If a user tries to start an .rdp
-    file that is signed by a trusted certificate, the user does not receive any warning
-    messages when they start the file. To obtain the thumbprint, view the certificate
-    details, and then click the Thumbprint field.
+    Thumbprints may be prefixed with the hash algorithm used to produce them. Supported
+    prefixes are "sha256:", "sha384:", and "sha512:" (case-insensitive). For example:
+    sha256:AB0356F2... If no prefix is specified, the entry is treated as a legacy
+    SHA-1 thumbprint.
+
+
+    If you enable this policy setting, any certificate with a thumbprint that matches
+    a thumbprint on the list is trusted. If a user tries to start an .rdp file that
+    is signed by a trusted certificate, the user does not receive any warning messages
+    when they start the file.
 
 
     If you disable or do not configure this policy setting, no publisher is treated
@@ -80427,7 +81367,10 @@
     publishers and user''s default .rdp settings" policy setting.
 
 
-    If the list contains a string that is not a certificate thumbprint, it is ignored.'
+    If the list contains a string that is not a certificate thumbprint, it is ignored.
+
+
+    See https://go.microsoft.com/fwlink/?LinkId=2368223 for more information.'
   KeyPath:
   - HKCU\SOFTWARE\Policies\Microsoft\Windows NT\Terminal Services
   Elements:
@@ -89432,6 +90375,40 @@
     - DisplayName: 'Z:'
       ValueType: String
       Data: 'Z:'
+- File: UserProfiles.admx
+  CategoryName: UserProfiles
+  CategoryKey: UserProfiles:UserProfiles
+  PolicyName: AllowNonStandardUserProfilePaths
+  Class: Machine
+  NameSpace: Microsoft.Policies.UserProfiles
+  Supported: Windows_10_0_20H1 - At least Windows Server 2019, Windows 10 Version
+    2004
+  DisplayName: Allow user profile registry hives and AppData from non-standard paths
+  ExplainText: 'This policy setting controls whether user profile registry hives and
+    AppData folder locations are allowed to accept non-standard path formats.
+
+
+    If you enable this policy setting, user profile locations accept a wider range
+    of file path formats.
+
+
+    If you disable or do not configure this policy setting, user profile locations
+    accept only standard Windows folder paths.
+
+
+    Note: Enabling this setting can expose the system to security risks. Enable it
+    only if a specific application in your organization requires it, and only after
+    evaluating all the risks for your environment.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\System
+  ValueName: AllowNonStandardUserProfilePaths
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
 - File: VolumeEncryption.admx
   CategoryName: FVECategory
   CategoryKey: VolumeEncryption:FVECategory
@@ -89836,6 +90813,50 @@
   KeyPath:
   - HKLM\Software\Policies\Microsoft\FVE
   ValueName: DisableExternalDMAUnderLock
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: VolumeEncryption.admx
+  CategoryName: FVEOSCategory
+  CategoryKey: VolumeEncryption:FVEOSCategory
+  PolicyName: DisableWinRETrust_Name
+  Class: Machine
+  NameSpace: Microsoft.Policies.VolumeEncryption
+  Supported: Windows_6_3 - At least Windows Server 2012 R2, Windows 8.1 or Windows
+    RT 8.1
+  DisplayName: Disable BitLocker trust of Windows Recovery Environment (WinRE)
+  ExplainText: 'This policy setting controls whether BitLocker trusts Windows Recovery
+    Environment (WinRE).
+
+
+    When BitLocker trusts WinRE, WinRE can access the BitLocker-protected operating
+    system volume without requiring the BitLocker recovery key. This supports recovery
+    operations that need access to the operating system volume.
+
+
+    Important: Enabling this policy changes recovery behavior. If you enable this
+    policy setting, BitLocker doesn''t trust WinRE. The BitLocker recovery key is
+    required for any WinRE operation that needs to access the BitLocker-protected
+    operating system volume. Recovery operations that rely on WinRE access to the
+    operating system volume might require user or administrator intervention and might
+    not complete automatically, including Startup Repair, Quick Machine Recovery,
+    Push-button Recovery, and MDM-initiated remote reset or wipe using the RemoteWipe
+    CSP.
+
+
+    If you disable or don''t configure this policy setting, BitLocker trusts a validated
+    WinRE image so that WinRE can access the BitLocker-protected operating system
+    volume without the recovery key.
+
+
+    This policy setting is enforced only when BitLocker or device encryption is enabled.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\FVE
+  ValueName: DisableWinRETrust
   Elements:
   - Type: EnabledValue
     ValueType: Decimal
@@ -94431,26 +95452,26 @@
 - File: WindowsCopilot.admx
   CategoryName: WindowsAI
   CategoryKey: WindowsCopilot:WindowsAI
-  PolicyName: AgentConnectorMinimumPolicy
+  PolicyName: OnDeviceRegistryLoggingLevel
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsCopilot
   Supported: Windows_10_0 - At least Windows Server 2016, Windows 10
-  DisplayName: Agent Connector Minimum Policy
-  ExplainText: Configure the minimum policy value which controls how agent connectors
-    run on the machine.
+  DisplayName: On-Device Registry Logging Level
+  ExplainText: This policy setting allows you to configure the logging level for on-device
+    registry operations.
   KeyPath:
   - HKLM\Software\Policies\Microsoft\Windows\WindowsAI
   Elements:
   - Type: Enum
-    ValueName: AgentConnectorMinimumPolicy
+    ValueName: OnDeviceRegistryLoggingLevel
     Items:
-    - DisplayName: User In Control
+    - DisplayName: Error or higher
       ValueType: Decimal
       Data: '0'
-    - DisplayName: Restricted
+    - DisplayName: Information or higher
       ValueType: Decimal
       Data: '1'
-    - DisplayName: Bypass
+    - DisplayName: Debug or higher
       ValueType: Decimal
       Data: '2'
 - File: WindowsCopilot.admx
@@ -95217,8 +96238,9 @@
   NameSpace: Microsoft.Policies.WindowsDefender
   Supported: Windows_10_0_RS1 - At least Windows Server 2016, Windows 10 Version 1607
   DisplayName: Select the channel for Microsoft Defender monthly platform updates
-  ExplainText: 'Enable this policy to specify when devices receive Microsoft Defender
-    platform updates during the monthly gradual rollout.​
+    [to be deprecated]
+  ExplainText: '[to be deprecated] Enable this policy to specify when devices receive
+    Microsoft Defender platform updates during the monthly gradual rollout.​
 
 
     Beta Channel: Devices set to this channel will be the first to receive new updates.
@@ -95273,9 +96295,10 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsDefender
   Supported: Windows_10_0_RS1 - At least Windows Server 2016, Windows 10 Version 1607
-  DisplayName: Select the channel for Microsoft Defender monthly engine updates
-  ExplainText: 'Enable this policy to specify when devices receive Microsoft Defender
-    engine updates during the monthly gradual rollout.​
+  DisplayName: Select the channel for Microsoft Defender monthly engine updates [to
+    be deprecated]
+  ExplainText: '[to be deprecated] Enable this policy to specify when devices receive
+    Microsoft Defender engine updates during the monthly gradual rollout.​
 
 
     Beta Channel: Devices set to this channel will be the first to receive new updates.
@@ -95361,6 +96384,71 @@
     - DisplayName: Current Channel (Broad)
       ValueType: Decimal
       Data: '5'
+    Required: true
+- File: WindowsDefender.admx
+  CategoryName: AntiSpywareDefender
+  CategoryKey: WindowsDefender:AntiSpywareDefender
+  PolicyName: Root_DeploymentChannel
+  Class: Machine
+  NameSpace: Microsoft.Policies.WindowsDefender
+  Supported: Windows7 - At least Windows Server 2008 R2 or Windows 7
+  DisplayName: Select the Microsoft Defender safe deployment channel
+  ExplainText: 'Enable this policy to specify when devices receive Microsoft Defender
+    binary updates.​
+
+
+    Validation Channel: Devices set to this channel are the first to receive new monthly
+    binary (platform and engine) updates. The likelihood of new issues occurring is
+    higher, so add only devices with the highest risk tolerance to this channel (recommended
+    for 1% or less of devices in your environment).
+
+    Release Channel - Early: The release channel is appropriate for most of your production
+    environment. Devices set to this channel are offered updates earliest in the release
+    channel. Distribute devices across early, fast and broad depending on their risk
+    tolerance. Add devices in the earlier channels to surface issues sooner and avoid
+    impacting the rest of your environment.
+
+    Release Channel - Fast: The release channel is appropriate for most of your production
+    environment. Devices are offered updates later during the gradual release cycle.
+    Distribute devices across early, fast and broad depending on their risk tolerance.
+    Use devices in the earlier channels to surface issues sooner and avoid impacting
+    the rest of your environment.
+
+    Release Channel - Broad: The release channel is appropriate for most of your production
+    environment. Devices in this channel receive updates at the end of the gradual
+    release cycle. Distribute devices across early, fast and broad depending on their
+    risk tolerance. Use devices in the earlier channels to surface issues sooner and
+    avoid impacting the rest of your environment.
+
+    Delayed Channel: Devices in this channel are offered updates approximately 48
+    hours after the devices in the release channel (broad). Use this channel for critical
+    infrastructure and high value assets (~1% or less of devices).
+
+
+    If you don''t configure this policy, devices are added to the release channel.
+    Microsoft determines whether devices receive updates earlier or later within the
+    release channel.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows Defender
+  Elements:
+  - Type: Enum
+    ValueName: DeploymentChannel
+    Items:
+    - DisplayName: Validation Channel
+      ValueType: Decimal
+      Data: '10'
+    - DisplayName: Release Channel - Early
+      ValueType: Decimal
+      Data: '20'
+    - DisplayName: Release Channel - Fast
+      ValueType: Decimal
+      Data: '30'
+    - DisplayName: Release Channel - Broad
+      ValueType: Decimal
+      Data: '40'
+    - DisplayName: Delayed Channel
+      ValueType: Decimal
+      Data: '50'
     Required: true
 - File: WindowsDefender.admx
   CategoryName: Exclusions
@@ -102907,6 +103995,38 @@
 - File: WindowsExplorer.admx
   CategoryName: WindowsExplorer
   CategoryKey: Windows:WindowsExplorer
+  PolicyName: AllowAllCopyFGDDestinations
+  Class: Machine
+  NameSpace: Microsoft.Policies.WindowsExplorer
+  Supported: Windows8 - At least Windows Server 2012, Windows 8 or Windows RT
+  DisplayName: Allow file group descriptor operations to write to any destination
+    path
+  ExplainText: 'This policy setting determines whether path traversal containment
+    checks are enforced when writing files received via clipboard or drag-drop file
+    group descriptors (CFSTR_FILEDESCRIPTOR).
+
+
+    If you enable this policy setting, path traversal containment checks are not enforced
+    and files may be written to any path reachable by the destination folder. Enable
+    this policy only if the default behavior breaks a required workflow.
+
+
+    If you disable or do not configure this policy setting, file group descriptor
+    operations enforce path containment and reject file names that attempt to escape
+    the destination folder via relative path components.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\Explorer
+  ValueName: AllowAllCopyFGDDestinations
+  Elements:
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: WindowsExplorer.admx
+  CategoryName: WindowsExplorer
+  CategoryKey: Windows:WindowsExplorer
   PolicyName: DisableMotWOnInsecurePathCopy
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsExplorer
@@ -109043,6 +110163,45 @@
 - File: WindowsUpdate.admx
   CategoryName: WindowsUpdateExperience
   CategoryKey: WindowsUpdate:WindowsUpdateExperience
+  PolicyName: MaxPauseDays
+  Class: Machine
+  NameSpace: Microsoft.Policies.WindowsUpdate
+  Supported: WU_SUPPORTED_Win11_24H2 - At least Windows 11 Version 24H2
+  DisplayName: Configure the maximum number of days that updates can be paused
+  ExplainText: 'This policy controls the maximum number of days that end users can
+    pause updates.
+
+
+    Supported values are 1-35. The default value is 35 (days).
+
+
+    When the policy is configured, users can only pause updates up until the end of
+    the time period specified by the policy. Once the configured limit is reached,
+    users can no longer extend the pause.
+
+
+    If the policy is disabled or not configured, the default pause behavior applies
+    - enabling users to continuously pause updates for up to 35 days at a time. This
+    policy does not disable the Pause updates entirely. To remove access to Pause
+    updates, use the "Remove access to ''Pause updates'' feature" policy.'
+  KeyPath:
+  - HKLM\Software\Policies\Microsoft\Windows\WindowsUpdate
+  ValueName: MaxPauseDaysEnabled
+  Elements:
+  - Type: Decimal
+    ValueName: SetMaxPauseDays
+    MinValue: '1'
+    MaxValue: '35'
+    Required: true
+  - Type: EnabledValue
+    ValueType: Decimal
+    Data: '1'
+  - Type: DisabledValue
+    ValueType: Decimal
+    Data: '0'
+- File: WindowsUpdate.admx
+  CategoryName: WindowsUpdateExperience
+  CategoryKey: WindowsUpdate:WindowsUpdateExperience
   PolicyName: ActiveHoursMaxRange
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
@@ -110345,11 +111504,10 @@
   PolicyName: MaintenanceWindow
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
-  Supported: WU_SUPPORTED_Win11_24H2_Preview - At least Windows 11 24H2. Currently
-    in public preview.
+  Supported: WU_SUPPORTED_Win11_24H2 - At least Windows 11 Version 24H2
   DisplayName: Configure maintenance windows for automatic updates
   ExplainText: 'Enable this policy to specify repeatable maintenance windows for the
-    device to perform specified update actions. This policy is currently in preview.
+    device to perform specified update actions.
 
 
     When this policy is enabled, Windows Update will only perform the specified update
@@ -110374,8 +111532,7 @@
     - Start Date: Specify the initial date when the first maintenance window begins
     (format: yyyy-mm-dd, example: 2025-10-30)
 
-    * During preview, Start Date field only takes effect if Recurring schedule is
-    set to "None"
+    * Start Date field only takes effect if Recurring schedule is set to "None"
 
     - Start Time: Set the time when the maintenance window starts (format: hh:mm,
     example: 23:30 for 11:30 PM)

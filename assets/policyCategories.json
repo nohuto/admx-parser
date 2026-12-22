@@ -1,6 +1,6 @@
 {
-  "source": "W11-25H2-V3-PolicyDefinitions",
-  "categoryCount": 384,
+  "source": "W11-26H2-PolicyDefinitions",
+  "categoryCount": 385,
   "categories": {
     "AccountNotifications:AccountNotifications": {
       "name": "AccountNotifications",
@@ -567,6 +567,30 @@
           "key": "Bits:BITS",
           "name": "BITS",
           "displayName": "Background Intelligent Transfer Service (BITS)"
+        }
+      ]
+    },
+    "CAM_AI:WindowsAI": {
+      "name": "WindowsAI",
+      "displayName": "Windows AI",
+      "parent": "WindowsCopilot:WindowsAI",
+      "file": "CAM_AI.admx",
+      "explainText": "",
+      "path": [
+        {
+          "key": "Windows:WindowsComponents",
+          "name": "WindowsComponents",
+          "displayName": "Windows Components"
+        },
+        {
+          "key": "WindowsCopilot:WindowsAI",
+          "name": "WindowsAI",
+          "displayName": "Windows AI"
+        },
+        {
+          "key": "CAM_AI:WindowsAI",
+          "name": "WindowsAI",
+          "displayName": "Windows AI"
         }
       ]
     },
