@@ -253,8 +253,7 @@ class AdmxParser:
             if not code:
                 continue
             values = meanings.setdefault(code, {})
-            # some descriptions end with a zero width space
-            value = self._format_supported(ref, owner).replace('\u200b', '')
+            value = self._format_supported(ref, owner)
             if value != code:
                 prefix = ref.strip().rpartition(':')[0]
                 source = self._reference_owner(prefix, owner)
@@ -737,7 +736,9 @@ class AdmxParser:
         return (value or '').translate(SMART_DOUBLE_QUOTES)
 
     def _clean_text(self, value: str) -> str:
-        return re.sub(r'\s+', ' ', self._normalize_quotes(value)).strip()
+        # some texts end with a zero width space
+        text = self._normalize_quotes(value).replace('\u200b', '')
+        return re.sub(r'\s+', ' ', text).strip()
 
     def _clean_multiline_text(self, value: str) -> str:
         normalized = (

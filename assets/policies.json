@@ -55145,7 +55145,7 @@
     "PolicyName": "AutoUpdateCfg",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_XPSP1_or_Win2kSP3_AUOption7_SUPPORTED_Server2016 - Windows XP Professional Service Pack 1 or At least Windows 2000 Service Pack 3 Option 7 only supported on servers of at least Windows Server 2016 edition\u200b",
+    "Supported": "WU_SUPPORTED_XPSP1_or_Win2kSP3_AUOption7_SUPPORTED_Server2016 - Windows XP Professional Service Pack 1 or At least Windows 2000 Service Pack 3 Option 7 only supported on servers of at least Windows Server 2016 edition",
     "DisplayName": "Configure Automatic Updates",
     "ExplainText": "Specifies whether this computer will receive security updates and other important downloads through the Windows automatic updating service.\n\nNote: This policy does not apply to Windows RT.\n\nThis setting lets you specify whether automatic updates are enabled on this computer. If the service is enabled, you must select one of the four options in the Group Policy Setting:\n\n2 = Notify before downloading and installing any updates.\n\nWhen Windows finds updates that apply to this computer, users will be notified that updates are ready to be downloaded. After going to Windows Update, users can download and install any available updates.\n\n3 = (Default setting) Download the updates automatically and notify when they are ready to be installed\n\nWindows finds updates that apply to the computer and downloads them in the background (the user is not notified or interrupted during this process). When the downloads are complete, users will be notified that they are ready to install. After going to Windows Update, users can install them.\n\n4 = Automatically download updates and install them on the schedule specified below.\n\nWhen \"Automatic\" is selected as the scheduled install time, Windows will automatically check, download, and install updates. The device will reboot as per Windows default settings unless configured by group policy. (Applies to Windows 10, version 1809 and higher)\n\nSpecify the schedule using the options in the Group Policy Setting. For version 1709 and above, there is an additional choice of limiting updating to a weekly, bi-weekly, or monthly occurrence. If no schedule is specified, the default schedule for all installations will be every day at 3:00 AM. If any updates require a restart to complete the installation, Windows will restart the computer automatically. (If a user is signed in to the computer when Windows is ready to restart, the user will be notified and given the option to delay the restart.)\n\nOn Windows 8 and later, you can set updates to install during automatic maintenance instead of a specific schedule. Automatic maintenance will install updates when the computer is not in use and avoid doing so when the computer is running on battery power. If automatic maintenance is unable to install updates for 2 days, Windows Update will install updates right away. Users will then be notified about an upcoming restart, and that restart will only take place if there is no potential for accidental data loss.\n\n5 = Allow local administrators to select the configuration mode that Automatic Updates should notify and install updates. (This option has not been carried over to any Win 10 Versions)\n\nWith this option, local administrators will be allowed to use the Windows Update control panel to select a configuration option of their choice. Local administrators will not be allowed to disable the configuration for Automatic Updates.\n\n7 = Notify for install and notify for restart. (Windows Server only)\n\nWith this option from Windows Server 2016, applicable only to Server SKU devices, local administrators will be allowed to use Windows Update to proceed with installations or reboots manually.\n\nIf the status for this policy is set to Disabled, any updates that are available on Windows Update must be downloaded and installed manually. To do this, search for Windows Update using Start.\n\nIf the status is set to Not Configured, use of Automatic Updates is not specified at the Group Policy level. However, an administrator can still configure Automatic Updates through Control Panel.",
     "KeyPath": [
@@ -55252,7 +55252,7 @@
     "PolicyName": "UpdateClassPolicySource_Title",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_Windows_Server_2022_Windows_10_0_2004 - At least Windows Server 2022, or Windows 10 Version 2004\u200b",
+    "Supported": "WU_SUPPORTED_Windows_Server_2022_Windows_10_0_2004 - At least Windows Server 2022, or Windows 10 Version 2004",
     "DisplayName": "Specify source service for specific classes of Windows Updates",
     "ExplainText": "When this policy is enabled, devices will receive Windows updates for the classes listed from the specified update source: either Windows Update or Windows Server Update Service.\n\nNote: To receive any updates from the Windows Server Update Service you must have properly configured an intranet Microsoft update service location via the \"Specify intranet Microsoft update service location\" policy.\n\nIf this policy is not configured or is disabled, the device will continue to detect updates per your other policy configurations.\n\nNote: If you are using \"Do not allow deferral policies to cause scans against Windows Update\" currently to ensure devices only scan against your specified server, we recommend configuring this policy instead or in addition to such.",
     "KeyPath": [
@@ -55768,7 +55768,7 @@
     "PolicyName": "AutoRestartDeadline",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10\u200b",
+    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10",
     "DisplayName": "Specify deadline before auto-restart for update installation",
     "ExplainText": "Specify the deadline before the PC will automatically restart to apply updates. The deadline can be set 2 to 14 days past the default restart date.\n\nThe restart may happen inside active hours.\n\nIf you disable or do not configure this policy, the PC will restart according to the default schedule.\n\nEnabling either of the following two policies will override the above policy:\n1. No auto-restart with logged on users for scheduled automatic updates installations.\n2. Always automatically restart at scheduled time.",
     "KeyPath": [
@@ -55942,7 +55942,7 @@
     "PolicyName": "AutoRestartRequiredNotificationDismissal",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10\u200b",
+    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10",
     "DisplayName": "Configure auto-restart required notification for updates",
     "ExplainText": "Enable this policy to specify the method by which the auto-restart required notification is dismissed. When a restart is required to install updates, the auto-restart required notification is displayed. By default, the notification is automatically dismissed after 25 seconds.\n\nThe method can be set to require user action to dismiss the notification.\n\nIf you disable or do not configure this policy, the default method will be used.",
     "KeyPath": [
@@ -55966,7 +55966,7 @@
     "PolicyName": "AutoRestartNotificationConfig",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10\u200b",
+    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10",
     "DisplayName": "Configure auto-restart reminder notifications for updates",
     "ExplainText": "Enable this policy to specify when auto-restart reminders are displayed.\n\nYou can specify the amount of time prior to a scheduled restart to notify the user.\n\nIf you disable or do not configure this policy, the default period will be used.",
     "KeyPath": [
@@ -55993,7 +55993,7 @@
     "PolicyName": "AutoRestartNotificationDisable",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10\u200b",
+    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10",
     "DisplayName": "Turn off auto-restart notifications for update installations",
     "ExplainText": "This policy setting allows you to control whether users receive notifications for auto restarts for update installations including reminder and warning notifications.\n\nEnable this policy to turn off all auto restart notifications.\n\nIf you disable or do not configure this policy, the default notification behaviors will be unchanged.",
     "KeyPath": [
@@ -56012,7 +56012,7 @@
     "PolicyName": "RestartWarnRemind",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10\u200b",
+    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10",
     "DisplayName": "Configure auto-restart warning notifications schedule for updates",
     "ExplainText": "Enable this policy to control when notifications are displayed to warn users about a scheduled restart for the update installation deadline. Users are not able to postpone the scheduled restart once the deadline has been reached and the restart is automatically executed.\n\nSpecifies the amount of time prior to a scheduled restart to display the warning reminder to the user.\n\nYou can specify the amount of time prior to a scheduled restart to notify the user that the auto restart is imminent to allow them time to save their work.\n\nIf you disable or do not configure this policy, the default notification behaviors will be used.",
     "KeyPath": [
@@ -56045,7 +56045,7 @@
     "PolicyName": "EngagedRestartTransitionSchedule",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10\u200b",
+    "Supported": "WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server 2016 through Windows Server 2022, or Windows 10",
     "DisplayName": "Specify Engaged restart transition and notification schedule for updates",
     "ExplainText": "Enable this policy to control the timing before transitioning from Auto restarts scheduled outside of active hours to Engaged restart, which requires the user to schedule. The period can be set between 0 and 30 days from the time the restart becomes pending.\n\nYou can specify the number of days a user can snooze Engaged restart reminder notifications. The snooze period can be set between 1 and 3 days.\n\nYou can specify the deadline in days before automatically scheduling and executing a pending restart regardless of active hours. The deadline can be set between 2 and 30 days from the time the restart becomes pending. If configured, the pending restart will transition from Auto-restart to Engaged restart (pending user schedule) to automatically executed, within the specified period.\n\nIf you do not specify a deadline or if the deadline is set to 0, the PC won't automatically restart and will require the person to schedule it prior to restart.\n\nIf you disable or do not configure this policy, the PC will restart following the default schedule.\n\nEnabling any of the following policies will override the above policy:\n1. No auto-restart with logged on users for scheduled automatic updates installations\n2. Always automatically restart at scheduled time\n3. Specify deadline before auto-restart for update installation",
     "KeyPath": [
@@ -56286,7 +56286,7 @@
     "PolicyName": "UpdateNotificationLevel",
     "Class": "Machine",
     "NameSpace": "Microsoft.Policies.WindowsUpdate",
-    "Supported": "WU_SUPPORTED_Windows_Server_2019_Windows_10_0_1809 - At least Windows Server 2019, or Windows 10 Version 1809\u200b",
+    "Supported": "WU_SUPPORTED_Windows_Server_2019_Windows_10_0_1809 - At least Windows Server 2019, or Windows 10 Version 1809",
     "DisplayName": "Display options for update notifications",
     "ExplainText": "0 (default) \u2013 Use the default Windows Update notifications\n1 \u2013 Turn off all notifications, excluding restart warnings\n2 \u2013 Turn off all notifications, including restart warnings\n\nThis policy allows you to define what Windows Update notifications users see. This policy doesn\u2019t control how and when updates are downloaded and installed.\n\nImportant: if you choose not to get update notifications and also define other Group policy so that devices aren\u2019t automatically getting updates, neither you nor device users will be aware of critical security, quality, or feature updates, and your devices may be at risk.\n\nIf you select \"Apply only during active hours\" in conjunction with Option 1 or 2, then notifications will only be disabled during active hours. You can set active hours by setting \"Turn off auto-restart for updates during active hours\" or allow the device to set active hours based on user behavior. To ensure that the device stays secure, a notification will still be shown if this option is selected once \"Specify deadlines for automatic updates and restarts\" deadline has been reached if configured, regardless of active hours.",
     "KeyPath": [

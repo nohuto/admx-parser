@@ -108398,7 +108398,7 @@
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_XPSP1_or_Win2kSP3_AUOption7_SUPPORTED_Server2016 - Windows
     XP Professional Service Pack 1 or At least Windows 2000 Service Pack 3 Option
-    7 only supported on servers of at least Windows Server 2016 edition​
+    7 only supported on servers of at least Windows Server 2016 edition
   DisplayName: Configure Automatic Updates
   ExplainText: 'Specifies whether this computer will receive security updates and
     other important downloads through the Windows automatic updating service.
@@ -108791,7 +108791,7 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_Windows_Server_2022_Windows_10_0_2004 - At least Windows
-    Server 2022, or Windows 10 Version 2004​
+    Server 2022, or Windows 10 Version 2004
   DisplayName: Specify source service for specific classes of Windows Updates
   ExplainText: 'When this policy is enabled, devices will receive Windows updates
     for the classes listed from the specified update source: either Windows Update
@@ -109905,7 +109905,7 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server
-    2016 through Windows Server 2022, or Windows 10​
+    2016 through Windows Server 2022, or Windows 10
   DisplayName: Specify deadline before auto-restart for update installation
   ExplainText: 'Specify the deadline before the PC will automatically restart to apply
     updates. The deadline can be set 2 to 14 days past the default restart date.
@@ -110270,7 +110270,7 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server
-    2016 through Windows Server 2022, or Windows 10​
+    2016 through Windows Server 2022, or Windows 10
   DisplayName: Configure auto-restart required notification for updates
   ExplainText: 'Enable this policy to specify the method by which the auto-restart
     required notification is dismissed. When a restart is required to install updates,
@@ -110309,7 +110309,7 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server
-    2016 through Windows Server 2022, or Windows 10​
+    2016 through Windows Server 2022, or Windows 10
   DisplayName: Configure auto-restart reminder notifications for updates
   ExplainText: 'Enable this policy to specify when auto-restart reminders are displayed.
 
@@ -110355,7 +110355,7 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server
-    2016 through Windows Server 2022, or Windows 10​
+    2016 through Windows Server 2022, or Windows 10
   DisplayName: Turn off auto-restart notifications for update installations
   ExplainText: 'This policy setting allows you to control whether users receive notifications
     for auto restarts for update installations including reminder and warning notifications.
@@ -110383,7 +110383,7 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server
-    2016 through Windows Server 2022, or Windows 10​
+    2016 through Windows Server 2022, or Windows 10
   DisplayName: Configure auto-restart warning notifications schedule for updates
   ExplainText: 'Enable this policy to control when notifications are displayed to
     warn users about a scheduled restart for the update installation deadline. Users
@@ -110450,7 +110450,7 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_Server2016_Through_Server2022_Or_Windows10 - Windows Server
-    2016 through Windows Server 2022, or Windows 10​
+    2016 through Windows Server 2022, or Windows 10
   DisplayName: Specify Engaged restart transition and notification schedule for updates
   ExplainText: 'Enable this policy to control the timing before transitioning from
     Auto restarts scheduled outside of active hours to Engaged restart, which requires
@@ -111015,7 +111015,7 @@
   Class: Machine
   NameSpace: Microsoft.Policies.WindowsUpdate
   Supported: WU_SUPPORTED_Windows_Server_2019_Windows_10_0_1809 - At least Windows
-    Server 2019, or Windows 10 Version 1809​
+    Server 2019, or Windows 10 Version 1809
   DisplayName: Display options for update notifications
   ExplainText: '0 (default) – Use the default Windows Update notifications
 

@@ -15,7 +15,7 @@ import admx_parser
 BASE = r"""<policyDefinitions xmlns="urn:test">
 <policyNamespaces><target prefix="b" namespace="Test.Base"/></policyNamespaces>
 <supportedOn><definitions>
-  <definition name="SUPPORTED_Win" displayName="At least Windows 11"/>
+  <definition name="SUPPORTED_Win" displayName="At least Windows 11 &#x200B;"/>
   <definition name="SUPPORTED_Both" displayName="Base meaning"/>
 </definitions></supportedOn>
 <categories><category name="Root" displayName="Root name"/></categories>
