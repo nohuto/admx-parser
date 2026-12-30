@@ -1,6 +1,9 @@
 target-version = "py38"
 line-length = 80
 
+[lint]
+extend-select = ["B", "I", "UP", "SIM"]
+
 [format]
 quote-style = "single"
 line-ending = "lf"
